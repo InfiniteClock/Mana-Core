@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.Behavior;
 using UnityEngine;
 
 public class TargetDetector : MonoBehaviour
@@ -14,13 +16,29 @@ public class TargetDetector : MonoBehaviour
     public float minDetectRange;
     [Range(0f, 180f)]
     public float detectAngle;
-    public float timeToDetect;
-    public float timeToLoseDetection;
     public LayerMask detectionBlockingLayers;
 
     private float spotTimer;
     private float loseTimer;
     private PlayerMovement targetPlayer;
+    private Coroutine searchRoutine;
+    
+
+    [Header("Searching")]
+    public float timeToDetect;
+    public float timeToLoseDetection;
+    [Tooltip("Degrees of rotation in either direction to search. At 360+, does a full spin instead of back and forth.")]
+    public float searchSwivelRadius;
+    [Tooltip("The increase to detection ranges after spotting the player")]
+    public float detectionMultiplier;
+    [Tooltip("The detection angle after spotting the player")]
+    public float postDetectionAngle;
+
+    private bool isSearching;
+    private float sightRange;
+    private float smellRange;
+    private float currentDetectAngle;
+    private Vector3 targetLastKnownPos;
 
     [Header("Feedback")]
     public Light spotLight;
@@ -39,10 +57,14 @@ public class TargetDetector : MonoBehaviour
     {
         defaultRotation = eyePoint.transform.localEulerAngles;
         SetTarget(target);
-        spotLight.range = maxDetectRange;
+        sightRange = maxDetectRange;
+        smellRange = minDetectRange;
+        currentDetectAngle = detectAngle;
+
+        spotLight.range = sightRange;
         spotLight.spotAngle = detectAngle;
         spotLight.innerSpotAngle = detectAngle;
-        pointLight.range = minDetectRange;
+        pointLight.range = smellRange;
     }
     public void SetTarget(GameObject newTarget)
     {
@@ -62,15 +84,50 @@ public class TargetDetector : MonoBehaviour
         float distToTarget = vectToTarget.magnitude;
 
         // Cannot detect target if outside of detection range
-        if (distToTarget > maxDetectRange) return null;
+        if (distToTarget > sightRange) return null;
 
         // Cannot detect target if within the max range, but outside the min range and sightline angle
         float angle = Vector3.Angle(eyePoint.transform.forward, vectToTarget);
-        if (angle > detectAngle / 2f && distToTarget > minDetectRange) return null;
+        if (angle > currentDetectAngle / 2f && distToTarget > smellRange) return null;
 
         // Lastly, cannot detect target through terrain
         return Physics.Raycast(eyePoint.position, vectToTarget.normalized, distToTarget, detectionBlockingLayers) ? null : target;
 
+    }
+    public Vector3 UpdateSecondHandDetection()
+    {
+        Vector3 positionOfInterest = eyePoint.position;
+
+        // Cannot detect anything if confused
+        if (CheckConfusion()) return positionOfInterest;
+
+        // Get all nearby enemies and check if any of them have a target
+        Collider[] nearbyEnemies = Physics.OverlapSphere(eyePoint.position, sightRange, gameObject.layer);
+        for (int i = 0; i < nearbyEnemies.Length; i++)
+        {
+            // Must have behaviour graph component
+            if (nearbyEnemies[i].TryGetComponent(out BehaviorGraphAgent enemyAgent))
+            {
+                // Must have a current target variable within that graph
+                if (enemyAgent.GetVariable("LastTargetPosition", out BlackboardVariable<GameObject> target))
+                {
+                    // The current target must not be null to be considered
+                    if (target != null)
+                    {
+                        // The current target must be closer to this enemy than any others we have detected who also have one
+                        if (positionOfInterest == eyePoint.position)
+                        {
+                            // This is our most useful ally and we should follow to their target
+                            positionOfInterest = target.Value.transform.position;
+                            // We have our target to be interested in, so no need to check the remaining enemies
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        Debug.Log(gameObject.name + " has detected " + nearbyEnemies.Length + " nearby allies, " + (positionOfInterest != eyePoint.position ? "and they have a position of interest!" : "but they cannot see the target either!"));
+        return positionOfInterest;
     }
     /// <summary>
     /// Determines if the target has been seen long enough to spot, or not seen long enough to lose. This creates small delays in decision making to smooth out AI behaviour
@@ -97,9 +154,17 @@ public class TargetDetector : MonoBehaviour
             {
                 // We have spotted them, so reset the loseTimer
                 loseTimer = 0f;
+                
+                // Update the target's last known position
+                targetLastKnownPos = target.transform.position;
+
+                // Update the sight and smell range
+                sightRange = maxDetectRange * detectionMultiplier;
+                smellRange = minDetectRange * detectionMultiplier;
+                currentDetectAngle = postDetectionAngle;
 
                 // Try to follow them with head
-                SmoothLookAt(target.transform);
+                SmoothLookAt(targetLastKnownPos);
                 spottedTarget = true;
                 return true;
             }
@@ -117,7 +182,7 @@ public class TargetDetector : MonoBehaviour
                 loseTimer += Time.deltaTime;
 
                 // Try to follow them with head
-                SmoothLookAt(target.transform);
+                SmoothLookAt(targetLastKnownPos);
                 spottedTarget = false;
                 return true;
             }
@@ -132,18 +197,76 @@ public class TargetDetector : MonoBehaviour
             }
         }
     }
-    private void SmoothLookAt(Transform targ)
+    private void SmoothLookAt(Vector3 targ)
     {
         // Must have target to look at
         if (target == null) return;
 
         // Calculate direction to target. Cannot continue with a zero-length direction vector
-        Vector3 direction = targ.position - eyePoint.position;
+        Vector3 direction = targ - eyePoint.position;
         if (direction.sqrMagnitude < Mathf.Epsilon) return;
 
         Quaternion lookRot = Quaternion.LookRotation(direction);
 
         eyePoint.rotation = Quaternion.RotateTowards(eyePoint.rotation, lookRot, headTurnSpeed * Time.deltaTime);
+    }
+    public void SetSearching(float searchTime)
+    {
+        isSearching = true;
+
+        searchRoutine ??= StartCoroutine(Search(searchTime));
+    }
+    private IEnumerator Search(float searchTime)
+    {
+        float timer = 0f;
+        float currentRotation = 0f;
+
+        // Gets a random direction to start the search pattern in
+        int direction = Random.Range(0, 2) * 2 - 1;
+
+        while (isSearching && timer < searchTime)
+        {
+            if (currentRotation < searchSwivelRadius)
+            {
+                currentRotation += headTurnSpeed * Time.deltaTime;
+            }
+            else if (searchSwivelRadius >= 360f)
+            {
+                // No need to flip direction, just reset the rotation
+                currentRotation = 0f;
+            }
+            else
+            {
+                // Flips the direction
+                direction *= -1;
+                // Sets the rotation to negative max swivel before turning the other direction
+                currentRotation *= -1f;
+            }
+
+
+
+            eyePoint.localEulerAngles = new Vector3(0f, currentRotation * direction, 0f);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        eyePoint.localEulerAngles = Vector3.zero;
+
+        // Haven't located them, so return to base detection ranges
+        sightRange = maxDetectRange;
+        smellRange = minDetectRange;
+        currentDetectAngle = detectAngle;
+
+        CancelSearching();
+    }
+    public void CancelSearching()
+    {
+        isSearching = false;
+        if (searchRoutine != null)
+        {
+            StopCoroutine(searchRoutine);
+            searchRoutine = null;
+        }
     }
     public void SetConfused()
     {
@@ -171,19 +294,19 @@ public class TargetDetector : MonoBehaviour
     {
         // Draws max radius of detection
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(eyePoint.position, maxDetectRange);
+        Gizmos.DrawWireSphere(eyePoint.position, sightRange);
 
         // Draws minimum area of detection
         if (spottedTarget)
             Gizmos.color = Color.tomato;
         else
             Gizmos.color = Color.wheat;
-        Gizmos.DrawWireSphere(eyePoint.position, minDetectRange);
+        Gizmos.DrawWireSphere(eyePoint.position, smellRange);
 
         // Draws angle between min and max radius of detection
-        Vector3 rightSideLine = Quaternion.Euler(0f, detectAngle / 2f, 0f) * eyePoint.transform.forward;
-        Vector3 leftSideLine = Quaternion.Euler(0f, -detectAngle / 2f, 0f) * eyePoint.transform.forward;
-        Gizmos.DrawLine(eyePoint.position + rightSideLine * minDetectRange, eyePoint.position + rightSideLine * maxDetectRange);
-        Gizmos.DrawLine(eyePoint.position + leftSideLine * minDetectRange, eyePoint.position + leftSideLine * maxDetectRange);
+        Vector3 rightSideLine = Quaternion.Euler(0f, currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
+        Vector3 leftSideLine = Quaternion.Euler(0f, -currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
+        Gizmos.DrawLine(eyePoint.position + rightSideLine * smellRange, eyePoint.position + rightSideLine * sightRange);
+        Gizmos.DrawLine(eyePoint.position + leftSideLine * smellRange, eyePoint.position + leftSideLine * sightRange);
     }
 }
