@@ -14,7 +14,7 @@ public class IceWeapon : Weapon
     [Header("Platform Spawning")]
     public float minAbilityHoldTime;
     public float maxDistanceToSpawnPlatform;
-    public LayerMask unspawnableLayers;
+    public LayerMask spawnableLayers;
 
     private IcePlatform icePlatform;
     private Coroutine shootRoutine;
@@ -164,7 +164,7 @@ public class IceWeapon : Weapon
         // Spawn the platform where the player is looking
         if (isHoldingUtility)
         {
-            if (Physics.Raycast(projectileSpawnPoint.position, projectileSpawnPoint.forward, out RaycastHit hitInfo, maxDistanceToSpawnPlatform, unspawnableLayers))
+            if (Physics.Raycast(projectileSpawnPoint.position, projectileSpawnPoint.forward, out RaycastHit hitInfo, maxDistanceToSpawnPlatform, spawnableLayers))
             {
                 spawnpoint = hitInfo.point;
                 upwards = hitInfo.normal;
@@ -172,7 +172,7 @@ public class IceWeapon : Weapon
             }
         }
         // Spawn the platform at the player's feet if there is ground close enough beneath them
-        else if (Physics.Raycast(playerMovement.transform.position, Vector3.down, out RaycastHit hitInfo, playerMovement.playerHeight * 3f, unspawnableLayers))
+        else if (Physics.Raycast(playerMovement.transform.position, Vector3.down, out RaycastHit hitInfo, playerMovement.playerHeight * 3f, spawnableLayers))
         {
             spawnpoint = hitInfo.point;
             upwards = Vector3.up;

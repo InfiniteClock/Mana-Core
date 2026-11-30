@@ -41,7 +41,7 @@ public class Projectile : MonoBehaviour
     private List<Collider> hitColliders;
     private List<Collider> selfColliders;
 
-    protected virtual void Awake()
+    private void Awake()
     {
         // Set the excluded layers for every collider in the projectile
         selfColliders = new List<Collider>();
@@ -103,6 +103,17 @@ public class Projectile : MonoBehaviour
                 AudioManager.Instance.PlaySFX(hitSFX, transform);
         }
 
+        // Damage ice platforms
+        else if (other.transform.parent != null && other.transform.parent.TryGetComponent(out TemporaryPlatform platform))
+        {
+            Debug.Log("Hit Ice Platform!");
+            for (int i = 0; i < platform.colliders.Count; i++)
+            {
+                hitColliders.Add(platform.colliders[i]);
+            }
+            platform.TakeDamage(damage);
+        }
+
         // Destroys projectile on collision with anything UNLESS it has piercing property
         if (!isPiercing)
         {
@@ -113,9 +124,16 @@ public class Projectile : MonoBehaviour
 
             if (isSticking)
             {
+                rb.linearVelocity = Vector3.zero;
+                Vector3 pos = transform.position;
+                Vector3 rot = transform.eulerAngles; 
+
                 ToggleFireOn(false);
                 hasFired = true;
                 transform.SetParent(other.transform);
+
+                transform.position = pos;
+                transform.eulerAngles = rot;
             }
             else
                 Destroy(gameObject);

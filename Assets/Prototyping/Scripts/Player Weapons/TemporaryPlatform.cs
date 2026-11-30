@@ -102,7 +102,7 @@ public class TemporaryPlatform : MonoBehaviour
     public void TakeDamage(float dmg)
     {
         if (canTakeDamage)
-            lifeTime -= dmg * damageToTimeRatio;
+            timer -= dmg * damageToTimeRatio;
     }
 
     private void Shatter()

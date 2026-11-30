@@ -181,10 +181,10 @@ MonoBehaviour:
   reticlePrefab: {fileID: 4732925191331083816, guid: 2457c2304026caf46b093236c6212c86, type: 3}
   reticle: {fileID: 0}
   baseSpread: 0
-  bloomPerShot: 1.5
+  bloomPerShot: 0.5
   maxBloom: 1.5
   maxBloomReticleOffset: 100
-  bloomDecayPerSec: 0.5
+  bloomDecayPerSec: 0.75
   rightSideReticleRotation: 0
   leftSideReticleRotation: 180
   standingMulti: 1
@@ -197,7 +197,7 @@ MonoBehaviour:
   usingCircularDistribution: 1
   maxAbilityCharges: 2
   displayedMaxCharges: 0
-  fireRate: 0.5
+  fireRate: 2
   rechargeTime: 2
   maxChargeDamage: 18
   maxChargeScaleMulti: 3
@@ -205,7 +205,7 @@ MonoBehaviour:
   maxChargeBloomMulti: 3
   minAbilityHoldTime: 0.25
   maxDistanceToSpawnPlatform: 20
-  unspawnableLayers:
+  spawnableLayers:
     serializedVersion: 2
     m_Bits: 1024
 --- !u!114 &5913861331213512483

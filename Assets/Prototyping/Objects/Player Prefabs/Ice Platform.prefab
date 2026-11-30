@@ -51,18 +51,18 @@ MonoBehaviour:
   growTime: 0.2
   lifeTime: 10
   breakTime: 5
-  damageToTimeRatio: 1
+  damageToTimeRatio: 0.5
   gravity: 9.8
   colliders:
   - {fileID: 7605009021507734954}
   - {fileID: 7567150193053520064}
   player: {fileID: 0}
   launchForce: 0
-  launchRadius: 2
+  launchRadius: 3
   topCenter: {fileID: 7698618275967158991}
   launchableLayers:
     serializedVersion: 2
-    m_Bits: 1207
+    m_Bits: 98368
   isFloating: 0
 --- !u!1 &3230601191050538053
 GameObject:
