@@ -30,6 +30,9 @@ public class PlayerWeapons : MonoBehaviour
     public Slider leftUtilitySlider;
     public Slider rightConsumeTimerSlider;
     public Slider leftConsumeTimerSlider;
+    public GameObject leftUtilityIcon;
+
+    public GameObject rightUtilityIcon;
 
     [Header("HUD Ability Icons")]
     public Image RightAbility;
@@ -381,7 +384,7 @@ public class PlayerWeapons : MonoBehaviour
             rightAbilityCharges = rightWeapon.maxAbilityCharges;
             rightUtilitySlider.maxValue = rightWeapon.displayedMaxCharges;
             rightUtilitySlider.value = rightWeapon.displayedMaxCharges;
-            rightUtilitySlider.fillRect.GetComponent<Image>().color = rightWeapon.uiColor;
+            rightUtilityIcon.GetComponent<Image>().color = weapon.uiColor;
             RightAbility.color = weapon.uiColor;
         }
         else
@@ -400,7 +403,8 @@ public class PlayerWeapons : MonoBehaviour
             LeftAbility.color = weapon.uiColor;
             leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
             leftUtilitySlider.value = leftWeapon.displayedMaxCharges;
-            leftUtilitySlider.fillRect.GetComponent<Image>().color = leftWeapon.uiColor;
+            leftUtilityIcon.GetComponent<Image>().color = leftWeapon.uiColor;
+           
         }
         weapon.InitiateReticle(reticleParent, toRightHand);
 
