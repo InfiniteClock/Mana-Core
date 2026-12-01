@@ -110,6 +110,8 @@ public class TargetDetector : MonoBehaviour
         {
             // Skips its own collider
             if (nearbyEnemies[i] == GetComponent<Collider>()) continue;
+            // Can't see through walls
+            if (Physics.Raycast(eyePoint.position, (nearbyEnemies[i].transform.position - eyePoint.position).normalized, sightRange, detectionBlockingLayers)) continue;
 
             // Must have behaviour graph component
             if (nearbyEnemies[i].TryGetComponent(out BehaviorGraphAgent enemyAgent))
