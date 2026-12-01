@@ -12,6 +12,12 @@ public partial class SecondHandDetectionAction : Action
     [SerializeReference] public BlackboardVariable<bool> SeeAllyWithTarget;
     [SerializeReference] public BlackboardVariable<TargetDetector> TargetDetector;
 
+    protected override Status OnStart()
+    {
+        // Defaults an unspecified interest point as where the agent already is
+        if (TargetLastPosition.Value == Vector3.zero) TargetLastPosition.Value = TargetDetector.Value.transform.position;
+        return Status.Running;
+    }
     protected override Status OnUpdate()
     {
         Vector3 pointOfInterest = TargetDetector.Value.UpdateSecondHandDetection();
@@ -24,7 +30,7 @@ public partial class SecondHandDetectionAction : Action
         }
         else
         {
-            TargetLastPosition.Value = TargetDetector.Value.transform.position;
+            //TargetLastPosition.Value = TargetDetector.Value.transform.position;
             SeeAllyWithTarget.Value = false;
         }
         

@@ -4407,7 +4407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b271228cd0660714c84c01cc37969a85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraLook
-  mouseXSensitivity: 100
+  mouseXSensitivity: 30
   mouseYSensitivity: 60
   orientation: {fileID: 5329227057146195108}
   pauseMenu: {fileID: 8465757957679861493}

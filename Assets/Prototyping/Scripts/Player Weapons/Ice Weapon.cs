@@ -72,6 +72,7 @@ public class IceWeapon : Weapon
                 // Aims the projectile and fires it off
                 mountedProjectile.transform.rotation = rotation;
                 mountedProjectile.ToggleFireOn(true);
+                mountedProjectile.origin = transform.position;
 
                 // Removes the projectile from the weapon's control
                 mountedProjectile = null;

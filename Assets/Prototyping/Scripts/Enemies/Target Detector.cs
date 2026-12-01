@@ -33,6 +33,7 @@ public class TargetDetector : MonoBehaviour
     public float detectionMultiplier;
     [Tooltip("The detection angle after spotting the player")]
     public float postDetectionAngle;
+    public LayerMask enemyLayermask;
 
     private bool isSearching;
     private float sightRange;
@@ -65,6 +66,8 @@ public class TargetDetector : MonoBehaviour
         spotLight.spotAngle = detectAngle;
         spotLight.innerSpotAngle = detectAngle;
         pointLight.range = smellRange;
+
+        loseTimer = timeToLoseDetection;
     }
     public void SetTarget(GameObject newTarget)
     {
@@ -102,17 +105,20 @@ public class TargetDetector : MonoBehaviour
         if (CheckConfusion()) return positionOfInterest;
 
         // Get all nearby enemies and check if any of them have a target
-        Collider[] nearbyEnemies = Physics.OverlapSphere(eyePoint.position, sightRange, gameObject.layer);
+        Collider[] nearbyEnemies = Physics.OverlapSphere(eyePoint.position, sightRange, enemyLayermask);
         for (int i = 0; i < nearbyEnemies.Length; i++)
         {
+            // Skips its own collider
+            if (nearbyEnemies[i] == GetComponent<Collider>()) continue;
+
             // Must have behaviour graph component
             if (nearbyEnemies[i].TryGetComponent(out BehaviorGraphAgent enemyAgent))
             {
                 // Must have a current target variable within that graph
-                if (enemyAgent.GetVariable("LastTargetPosition", out BlackboardVariable<GameObject> target))
+                if (enemyAgent.GetVariable("CurrentTarget", out BlackboardVariable<GameObject> target))
                 {
                     // The current target must not be null to be considered
-                    if (target != null)
+                    if (target != null && target.Value != null)
                     {
                         // The current target must be closer to this enemy than any others we have detected who also have one
                         if (positionOfInterest == eyePoint.position)
@@ -126,7 +132,7 @@ public class TargetDetector : MonoBehaviour
                 }
             }
         }
-        Debug.Log(gameObject.name + " has detected " + nearbyEnemies.Length + " nearby allies, " + (positionOfInterest != eyePoint.position ? "and they have a position of interest!" : "but they cannot see the target either!"));
+        //Debug.Log(gameObject.name + " has detected " + nearbyEnemies.Length + " nearby allies, " + (positionOfInterest != eyePoint.position ? "and they have a position of interest!" : "but they cannot see the target either!"));
         return positionOfInterest;
     }
     /// <summary>

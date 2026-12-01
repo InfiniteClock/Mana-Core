@@ -10,6 +10,7 @@ public class Health : MonoBehaviour
 
     public bool isDead { get; private set; }
     public float currentHealth { get; private set; }
+    public Vector3 hurtDirection { get; private set; } 
 
     private float corpseTimer = 0f;
 
@@ -24,7 +25,6 @@ public class Health : MonoBehaviour
     private bool canTakeDamage = true;
     private Coroutine flashRoutine;
     private Coroutine deathRoutine;
-
     private void Awake()
     {
         // Collects EVERY MeshRenderer and associated starting Material and stores for later
@@ -71,7 +71,7 @@ public class Health : MonoBehaviour
         }
         return targetIndex;
     }
-    public void TakeDamage(float dmg = 0f)
+    public void TakeDamage(Vector3 origin, float dmg = 0f)
     {
         // This script returns if target cannot take damage
         if (!canTakeDamage) return;
@@ -80,7 +80,11 @@ public class Health : MonoBehaviour
 
         // Only plays damage feedback if the enemy is still alive
         if (currentHealth > 0)
+        {
+            hurtDirection = origin;
+            Debug.Log("Hurt from: " + hurtDirection.ToString());
             flashRoutine ??= StartCoroutine(DamageFeedback(flashDuration));
+        }
         // Triggers death 
         else
             TriggerDeath();

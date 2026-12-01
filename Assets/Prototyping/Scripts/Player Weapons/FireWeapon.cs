@@ -77,6 +77,9 @@ public class FireWeapon : Weapon
                     // Instantiate projectile and get it moving
                     GameObject shot = Instantiate(projectile, projectileSpawnPoint.position, rotation);
 
+                    Projectile shotPro = shot.GetComponent<Projectile>();
+                    shotPro.origin = transform.position;
+
                     // Adjust weapon bloom
                     BloomOnShotFired();
 

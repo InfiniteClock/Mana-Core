@@ -1011,12 +1011,17 @@ MonoBehaviour:
   maxDetectRange: 30
   minDetectRange: 3
   detectAngle: 90
-  timeToDetect: 1
-  timeToLoseDetection: 3
-  searchSwivelRadius: 360
   detectionBlockingLayers:
     serializedVersion: 2
     m_Bits: 1024
+  timeToDetect: 1
+  timeToLoseDetection: 3
+  searchSwivelRadius: 360
+  detectionMultiplier: 0
+  postDetectionAngle: 0
+  enemyLayermask:
+    serializedVersion: 2
+    m_Bits: 32768
   spotLight: {fileID: 3889297750874283327}
   pointLight: {fileID: 4231972161818176206}
   spottedTarget: 0

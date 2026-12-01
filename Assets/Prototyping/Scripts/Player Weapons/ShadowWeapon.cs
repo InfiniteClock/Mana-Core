@@ -87,6 +87,7 @@ public class ShadowWeapon : Weapon
                 GameObject cut = Instantiate(projectile, projectileSpawnPoint.position, rotation);
 
                 Projectile cutPro = cut.GetComponent<Projectile>();
+                cutPro.origin = transform.position;
 
                 // Run bloom even though it may not have any
                 BloomOnShotFired();
