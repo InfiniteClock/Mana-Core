@@ -1017,8 +1017,8 @@ MonoBehaviour:
   timeToDetect: 1
   timeToLoseDetection: 3
   searchSwivelRadius: 360
-  detectionMultiplier: 0
-  postDetectionAngle: 0
+  detectionMultiplier: 1.5
+  postDetectionAngle: 120
   enemyLayermask:
     serializedVersion: 2
     m_Bits: 32768

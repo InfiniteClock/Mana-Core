@@ -2018,7 +2018,6 @@ GameObject:
   - component: {fileID: 98275376}
   - component: {fileID: 98275379}
   - component: {fileID: 98275378}
-  - component: {fileID: 98275377}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (9)
   m_TagString: Untagged
@@ -2041,28 +2040,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &98275377
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 98275375}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &98275378
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2318,7 +2295,6 @@ GameObject:
   - component: {fileID: 106779309}
   - component: {fileID: 106779312}
   - component: {fileID: 106779311}
-  - component: {fileID: 106779310}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (5)
   m_TagString: Untagged
@@ -2341,28 +2317,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &106779310
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 106779308}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &106779311
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8433,7 +8387,6 @@ GameObject:
   - component: {fileID: 453788681}
   - component: {fileID: 453788684}
   - component: {fileID: 453788683}
-  - component: {fileID: 453788682}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (2)
   m_TagString: Untagged
@@ -8456,28 +8409,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &453788682
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 453788680}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &453788683
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14516,7 +14447,6 @@ GameObject:
   - component: {fileID: 742737364}
   - component: {fileID: 742737367}
   - component: {fileID: 742737366}
-  - component: {fileID: 742737365}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (6)
   m_TagString: Untagged
@@ -14539,28 +14469,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &742737365
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 742737363}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &742737366
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16864,9 +16772,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2124304256100026205, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
       propertyPath: m_Name
       value: Environmental_Map_Ver2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1261479883844067944, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
+      propertyPath: m_Convex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6092641127618044840, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19561,7 +19477,6 @@ GameObject:
   - component: {fileID: 988241990}
   - component: {fileID: 988241993}
   - component: {fileID: 988241992}
-  - component: {fileID: 988241991}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (1)
   m_TagString: Untagged
@@ -19584,28 +19499,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &988241991
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 988241989}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &988241992
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22011,7 +21904,6 @@ GameObject:
   - component: {fileID: 1103852353}
   - component: {fileID: 1103852356}
   - component: {fileID: 1103852355}
-  - component: {fileID: 1103852354}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (4)
   m_TagString: Untagged
@@ -22034,28 +21926,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1103852354
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1103852352}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &1103852355
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -25503,7 +25373,6 @@ GameObject:
   - component: {fileID: 1261551321}
   - component: {fileID: 1261551324}
   - component: {fileID: 1261551323}
-  - component: {fileID: 1261551322}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (3)
   m_TagString: Untagged
@@ -25526,28 +25395,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1261551322
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1261551320}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &1261551323
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28703,13 +28550,17 @@ PrefabInstance:
       propertyPath: manaCorePrefab
       value: 
       objectReference: {fileID: 6195750443292183592, guid: dae9755b75a316446aed82a5fed49122, type: 3}
+    - target: {fileID: 3579573027307403831, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1713732453}
     - target: {fileID: 4083749818898222472, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: managedReferences[6388994078526931712].m_Value
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7863672502444268148, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.096786514
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7863672502444268148, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_LocalPosition.y
@@ -28717,7 +28568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7863672502444268148, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 104.874
+      value: 105
       objectReference: {fileID: 0}
     - target: {fileID: 7863672502444268148, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_LocalRotation.w
@@ -32834,7 +32685,6 @@ GameObject:
   - component: {fileID: 1623781241}
   - component: {fileID: 1623781244}
   - component: {fileID: 1623781243}
-  - component: {fileID: 1623781242}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (7)
   m_TagString: Untagged
@@ -32857,28 +32707,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1623781242
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1623781240}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &1623781243
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -33133,7 +32961,6 @@ GameObject:
   - component: {fileID: 1648471106}
   - component: {fileID: 1648471109}
   - component: {fileID: 1648471108}
-  - component: {fileID: 1648471107}
   m_Layer: 0
   m_Name: DoorFrame_Type1 (8)
   m_TagString: Untagged
@@ -33156,28 +32983,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 839197080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1648471107
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648471105}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2473513513617634452, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
 --- !u!23 &1648471108
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34062,6 +33867,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 84316027}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1713732453 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9156015083564304686, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
+  m_PrefabInstance: {fileID: 1593606219}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1713817576
 PrefabInstance:
   m_ObjectHideFlags: 0
