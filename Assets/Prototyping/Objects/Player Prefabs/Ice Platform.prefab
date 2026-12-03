@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa5d405f0501d74cb4cd89dac303a74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporaryPlatform
-  platformHeight: 4.5
+  platformHeight: 4.1
   growTime: 0.2
   lifeTime: 10
   breakTime: 5
@@ -219,7 +219,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: df28dc25327db21438a618cad3d5dc24, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: df28dc25327db21438a618cad3d5dc24, type: 3}
       propertyPath: m_LocalScale.y
@@ -227,7 +227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: df28dc25327db21438a618cad3d5dc24, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: df28dc25327db21438a618cad3d5dc24, type: 3}
       propertyPath: m_LocalPosition.x
@@ -301,7 +301,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7033826730094235765}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 753822f22df0b8a43978df1b3ca92d35, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

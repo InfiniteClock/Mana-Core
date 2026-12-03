@@ -173,7 +173,7 @@ MonoBehaviour:
   isRightWeapon: 0
   target: {x: 0, y: 0, z: 0}
   playerVelocity: {x: 0, y: 0, z: 0}
-  maxAmmo: 240
+  maxAmmo: 120
   ammoPerShot: 1
   currentAmmo: 0
   projectileSpawnPoint: {fileID: 5108551783996909161}
@@ -182,9 +182,9 @@ MonoBehaviour:
   reticle: {fileID: 0}
   baseSpread: 1
   bloomPerShot: 0.5
-  maxBloom: 5
+  maxBloom: 4
   maxBloomReticleOffset: 100
-  bloomDecayPerSec: 3.5
+  bloomDecayPerSec: 4
   rightSideReticleRotation: 0
   leftSideReticleRotation: 180
   standingMulti: 1

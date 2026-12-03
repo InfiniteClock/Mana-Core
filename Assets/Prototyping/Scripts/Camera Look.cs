@@ -1,12 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class CameraLook : MonoBehaviour
 {
     public float mouseXSensitivity = 100f;
     public float mouseYSensitivity = 100f;
     public Transform orientation;
+    public Slider sensitivitySlider;
 
+    private float sensitivityValue;
     private InputAction lookInput;
     private float xRotation = 0f;
     private float yRotation = 0f;
@@ -16,6 +19,9 @@ public class CameraLook : MonoBehaviour
     public bool isActive { get; private set; }
     private void Start()
     {
+        if (sensitivitySlider != null)
+            sensitivityValue = sensitivitySlider.value;
+
         SetActiveCam(true);
 
         lookInput = InputSystem.actions.FindAction("Look");
@@ -35,8 +41,8 @@ public class CameraLook : MonoBehaviour
     {
         if (!isActive) return;
 
-        float mouseX = lookInput.ReadValue<Vector2>().x * mouseXSensitivity * Time.deltaTime;
-        float mouseY = lookInput.ReadValue<Vector2>().y * mouseYSensitivity * Time.deltaTime;
+        float mouseX = lookInput.ReadValue<Vector2>().x * mouseXSensitivity * sensitivityValue * Time.deltaTime;
+        float mouseY = lookInput.ReadValue<Vector2>().y * mouseYSensitivity * sensitivityValue * Time.deltaTime;
 
 
         // Locks vertical rotation between stated values
@@ -54,6 +60,11 @@ public class CameraLook : MonoBehaviour
 
         // Horizontal player rotation
         orientation.rotation = Quaternion.Euler(0f, rot.y, 0f);
+    }
+    public void SetSentitivityValue()
+    {
+        if (sensitivitySlider != null)
+            sensitivityValue = sensitivitySlider.value;
     }
     public void PauseGame()
     {

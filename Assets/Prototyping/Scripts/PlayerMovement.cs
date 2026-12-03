@@ -207,7 +207,7 @@ public class PlayerMovement : MonoBehaviour
         canStand = !Physics.BoxCast(transform.position, new Vector3(0.5f, 0f, 0.5f) * playerWidth, Vector3.up, out RaycastHit upHit, transform.rotation, playerHeight * 0.5f + 0.05f, whatIsGround);
 
         // Apply Drag when in a grounded state only (except in initial stages of jumping)
-        if ( canJump && 
+        if (canJump && 
             (moveState == PlayerMovementState.walking ||
             moveState == PlayerMovementState.crouching ||
             moveState == PlayerMovementState.sliding))

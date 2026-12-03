@@ -9,6 +9,7 @@ public class PlayerWeapons : MonoBehaviour
 {
     [Header("References")]
     public Camera playerCam;
+    public LayerMask targetableLayers;
     public Transform rightHand;
     public Transform leftHand;
     public Weapon rightWeapon;
@@ -153,7 +154,7 @@ public class PlayerWeapons : MonoBehaviour
         leftWeapon.playerVelocity = rb.linearVelocity;
 
         // Determines target based on what camera is looking at
-        Physics.Raycast(playerCam.transform.position, playerCam.transform.forward, out hit);
+        Physics.Raycast(playerCam.transform.position, playerCam.transform.forward, out hit, 200f, targetableLayers);
 
         if (hit.point == Vector3.zero || hit.distance > 200f)
             hit.point = playerCam.transform.forward * 200f;
@@ -417,41 +418,6 @@ public class PlayerWeapons : MonoBehaviour
 
         // Initializes weapon with important references to player
         weapon.EquipWeapon(playerMovement);
-
-        // Checks if both weapons are the same, with a delay in case this is a weapon swap
-        //Invoke(nameof(CheckTwinWeapons), 0.01f);
-    }
-    // Removed for simplicity
-    private void CheckTwinWeapons()
-    {
-        hasTwinWeapons = rightWeapon.coreType == leftWeapon.coreType;
-
-        // Set the ability charges based on if both weapons are the same, then based on whether it is left or right weapon
-        if (hasTwinWeapons)
-        {
-            rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges + leftWeapon.maxAbilityCharges;
-            leftWeapon.displayedMaxCharges = rightWeapon.displayedMaxCharges;
-            // Ensures we cannot surpass the min of 0 and maximum amount of charges across both weapons
-            rightAbilityCharges = Mathf.Clamp(rightAbilityCharges + leftAbilityCharges, 0, rightWeapon.displayedMaxCharges);
-            leftAbilityCharges = rightAbilityCharges;
-        }
-        else
-        {
-            rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges;
-            leftWeapon.displayedMaxCharges = leftWeapon.maxAbilityCharges;
-            // Ensures we never have more ability charges than able when we swap off of twin weapons
-            rightAbilityCharges = Mathf.Min(rightAbilityCharges, rightWeapon.maxAbilityCharges);
-            leftAbilityCharges = Mathf.Min(leftAbilityCharges, leftWeapon.maxAbilityCharges);
-        }
-
-        // Have to set both side's abilities again on each weapon switch to ensure neither gets missed when swapping from twin to untwinned or vice versa
-        rightUtilitySlider.maxValue = rightWeapon.displayedMaxCharges;
-        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown + rightAbilityCharges;
-        rightUtilitySlider.fillRect.GetComponent<Image>().color = rightWeapon.uiColor;
-        leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
-        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown + leftAbilityCharges;
-        leftUtilitySlider.fillRect.GetComponent<Image>().color = leftWeapon.uiColor;
-        
     }
     public void GainAbilityCharge(bool usedRightWeapon)
     {
@@ -485,123 +451,6 @@ public class PlayerWeapons : MonoBehaviour
     public int GetAbilityCharges(bool usedRightWeapon)
     {
         return usedRightWeapon ? rightAbilityCharges : leftAbilityCharges;
-    }
-
-    // Removed from old controls
-    private void CheckPrimaryStart(bool isRightWeapon)
-    {
-        // Check if player is holding consume input first
-        if (isEquippingLeft)
-        {
-            // Only allows the consume coroutine to start if its not already running for that hand
-            if (isRightWeapon)
-                rightConsumeRoutine ??= StartCoroutine(ConsumeWeapon(isRightWeapon));
-            else
-                leftConsumeRoutine ??= StartCoroutine(ConsumeWeapon(isRightWeapon));
-        }
-
-        // Check if player is holding swap input next
-        else if (isEquippingRight)
-        {
-            // Ensure that there is a core to pickup
-            if (nearestCore != null)
-            {
-                // Check which hand we want to equip it to, but only equip if the hand is empty
-                if (isRightWeapon)
-                {
-                    if (rightWeapon.coreType == CoreTypes.Empty)
-                    {
-                        EquipNewWeapon(nearestCore.weaponPrefab, isRightWeapon);
-                        nearestCore.PickThisUp();
-                        isEquippingRight = false;
-                    }
-                }
-                else
-                {
-                    if (leftWeapon.coreType == CoreTypes.Empty)
-                    {
-                        EquipNewWeapon(nearestCore.weaponPrefab, isRightWeapon);
-                        nearestCore.PickThisUp();
-                        isEquippingRight = false;
-                    }
-                }
-            }
-        }
-
-        // Regular shooting otherwise
-        else
-        {
-            if (isRightWeapon)
-                rightWeapon.PrimaryBegin();
-            else
-                leftWeapon.PrimaryBegin();
-        }
-    }
-    // Removed from old controls
-    private IEnumerator ConsumeWeapon(bool isRightWeapon)
-    {
-        Debug.Log("Consuming...");
-
-        if (isRightWeapon && rightWeapon.coreType != CoreTypes.Empty)
-        {
-            rightConsumeTimerSlider.gameObject.SetActive(true);
-        } 
-        else if (!isRightWeapon && leftWeapon.coreType != CoreTypes.Empty)
-        {
-            leftConsumeTimerSlider.gameObject.SetActive(true);
-        }
-
-        float consumeTimer = 0f;
-        while (isEquippingLeft && consumeTimer < consumeHoldTime)
-        {
-            consumeTimer += Time.deltaTime;
-            if (isRightWeapon)
-            {
-                rightConsumeTimerSlider.value = consumeTimer;
-            }
-            else
-            {
-                leftConsumeTimerSlider.value = consumeTimer;
-            }
-            yield return null;
-        }
-
-        // Only completes the coroutine if consume button is still being held at end of timer
-        if (isEquippingLeft)
-        {
-            if (AudioManager.Instance != null)
-                AudioManager.Instance.PlaySFX(coreCrushSFX);
-
-            // Destroys the existing weapon
-            if (isRightWeapon)
-            {
-                playerHealth.TakeHealing(rightWeapon.GetHealValue());
-                Destroy(rightWeapon.reticle.gameObject);
-                Destroy(rightWeapon.gameObject);
-            }
-            else
-            {
-                playerHealth.TakeHealing(leftWeapon.GetHealValue());
-                Destroy(leftWeapon.reticle.gameObject);
-                Destroy(leftWeapon.gameObject);
-            }
-            // Equips the empty hand in its place
-            EquipNewWeapon(emptyHandPrefab, isRightWeapon);
-
-            //Weapon.weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("Equip.R");
-        }
-
-        // Resets the coroutine and allowing it to trigger again
-        if (isRightWeapon)
-        {
-            rightConsumeTimerSlider.gameObject.SetActive(false);
-            rightConsumeRoutine = null;
-        }
-        else 
-        {
-            leftConsumeTimerSlider.gameObject.SetActive(false);
-            leftConsumeRoutine = null;
-        }            
     }
     // Removed from old controls
     private void SwapWeapons()
