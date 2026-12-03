@@ -42,7 +42,7 @@ public class FireWeapon : Weapon
         coreSide.SetTrigger("IsFire");
         arms.SetBool("IsFire",true);
         arms.SetBool($"WeaponDestroy.{side}", false);
-        arms.SetTrigger($"FW_Equip.{side}");
+        arms.SetTrigger($"FW_Equip.{side}");    
 
         fireBlast = GetComponent<FireBlast>();
         fireBlast.Setup(p);
@@ -76,6 +76,9 @@ public class FireWeapon : Weapon
 
                     // Instantiate projectile and get it moving
                     GameObject shot = Instantiate(projectile, projectileSpawnPoint.position, rotation);
+
+                    Projectile shotPro = shot.GetComponent<Projectile>();
+                    shotPro.origin = transform.position;
 
                     // Adjust weapon bloom
                     BloomOnShotFired();
@@ -114,6 +117,8 @@ public class FireWeapon : Weapon
     public override void SecondaryBegin()
     {
         fireBlast.Blast();
+        weaponSide.SetTrigger("Utility");
+        arms.SetTrigger($"FW_Utility.{side}");           
     }
     public override void SecondaryRelease()
     {

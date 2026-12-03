@@ -4407,7 +4407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b271228cd0660714c84c01cc37969a85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraLook
-  mouseXSensitivity: 100
+  mouseXSensitivity: 30
   mouseYSensitivity: 60
   orientation: {fileID: 5329227057146195108}
   pauseMenu: {fileID: 8465757957679861493}
@@ -14456,6 +14456,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 4270371583563499439, guid: 1ff4394fade9a974785c5a3501a80bbf, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 81795131e63e2704495f04b73e5e7b17, type: 2}
     - target: {fileID: 4538573379983188882, guid: 1ff4394fade9a974785c5a3501a80bbf, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -14580,6 +14584,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 6480236030586617438, guid: 1ff4394fade9a974785c5a3501a80bbf, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 00124abb809c5ca4b8cab87947d4b8ec, type: 2}
     - target: {fileID: 6480236030586617438, guid: 1ff4394fade9a974785c5a3501a80bbf, type: 3}
       propertyPath: m_CullingMode
       value: 0

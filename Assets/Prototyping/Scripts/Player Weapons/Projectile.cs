@@ -74,7 +74,7 @@ public class Projectile : MonoBehaviour
     }
     protected void OnTriggerEnter(Collider other)
     {
-        // Return if colliding with another projectile
+        // Return if colliding with another projectile (Temporary interaction)
         if (other.gameObject.TryGetComponent(out Projectile pro)) return;
 
         // If this is a collider we have already hit, ignore it
@@ -88,7 +88,7 @@ public class Projectile : MonoBehaviour
         {
             // Adds collider to list of colliders projectile has already hit
             hitColliders.Add(other);
-            health.TakeDamage(damage);
+            health.TakeDamage(origin, damage);
             if (AudioManager.Instance != null)
                 AudioManager.Instance.PlaySFX(hitSFX, transform);
         }

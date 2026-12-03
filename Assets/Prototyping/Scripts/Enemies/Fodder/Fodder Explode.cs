@@ -27,7 +27,7 @@ public class FodderExplode : EnemyWeapon
         shotPro.origin = transform.position;
 
         // Damages the enemy for all of its remaining health
-        enemy.health.TakeDamage(enemy.health.currentHealth);
+        enemy.health.TakeDamage(transform.position, enemy.health.currentHealth);
     }
     public override void PrimaryFire()
     {

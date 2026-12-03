@@ -895,7 +895,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8647456478046316399}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 5, y: 1, z: 35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -984,7 +984,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 103a18db39f91cf4d9211ad9b3781752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 10
+  maxHealth: 15
   corpseDuration: 3
   flashInterval: 0.05
   flashDuration: 0.2
@@ -1011,11 +1011,17 @@ MonoBehaviour:
   maxDetectRange: 30
   minDetectRange: 3
   detectAngle: 90
-  timeToDetect: 1
-  timeToLoseDetection: 2
   detectionBlockingLayers:
     serializedVersion: 2
     m_Bits: 1024
+  timeToDetect: 1
+  timeToLoseDetection: 3
+  searchSwivelRadius: 360
+  detectionMultiplier: 0
+  postDetectionAngle: 0
+  enemyLayermask:
+    serializedVersion: 2
+    m_Bits: 32768
   spotLight: {fileID: 3889297750874283327}
   pointLight: {fileID: 4231972161818176206}
   spottedTarget: 0

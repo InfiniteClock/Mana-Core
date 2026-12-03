@@ -11,7 +11,7 @@ public partial class SetLocationAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Vector3> Position;
     [SerializeReference] public BlackboardVariable<float> Float;
-    [SerializeReference] public BlackboardVariable<GameObject> CurrentTarget;
+    [SerializeReference] public BlackboardVariable<Vector3> CurrentTarget;
 
 
     protected override Status OnUpdate()
@@ -19,8 +19,8 @@ public partial class SetLocationAction : Action
         if (CurrentTarget.Value == null || Self.Value == null || Position.Value == null) return Status.Failure;
 
         Vector3 selfPos = Self.Value.transform.position;
-        Vector3 direction = (selfPos - CurrentTarget.Value.transform.position).normalized;
-        Position.Value = CurrentTarget.Value.transform.position + direction * Float.Value;
+        Vector3 direction = (selfPos - CurrentTarget.Value).normalized;
+        Position.Value = CurrentTarget.Value+ direction * Float.Value;
         return Status.Success;
     }
 

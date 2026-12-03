@@ -285,6 +285,8 @@ public class PlayerWeapons : MonoBehaviour
             else
             {
                 ConsumeLeftWeapon();
+                weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("Consumption", true);
+                weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.L", true);
             }
         }
         // Consume the weapon still if out of ammo
@@ -297,6 +299,10 @@ public class PlayerWeapons : MonoBehaviour
         {
             leftConsumeTimerSlider.gameObject.SetActive(false);
             consumeLeftTimer = 0f;
+            weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("Consumption", false);
+            weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.L", false);
+            weaponAnimators[(int)CharacterAnimators.WisperL].SetTrigger("Consumption_Canceled");
+            weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("FW_Cosumption_Canceled.L");
         }
     }
     private void ConsumeRightWeapon()
@@ -342,7 +348,6 @@ public class PlayerWeapons : MonoBehaviour
             // Set the consume slider to be active
             leftConsumeTimerSlider.gameObject.SetActive(true);
             leftConsumeTimerSlider.value = consumeLeftTimer;
-            weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("Weapon_Break", true);
         }
         // Consume the weapon
         else
@@ -361,6 +366,8 @@ public class PlayerWeapons : MonoBehaviour
 
             // Remove the consume slider from screen
             leftConsumeTimerSlider.gameObject.SetActive(false);
+
+            weaponAnimators[(int)CharacterAnimators.WisperL].SetTrigger("Consumed");
 
             // Reset the consume timer
             consumeLeftTimer = 0f;

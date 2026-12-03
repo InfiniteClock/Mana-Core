@@ -229,7 +229,7 @@ AnimatorStateTransition:
   serializedVersion: 3
   m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 1.0033942
+  m_ExitTime: 1.0000074
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -308,7 +308,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -6700352878044763873, guid: ad789d458f04aeb48aad50afb9f3975b, type: 3}
+  m_Motion: {fileID: 8200613925034758427, guid: d813d2947d4e9bb489c33518b99c4c00, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
