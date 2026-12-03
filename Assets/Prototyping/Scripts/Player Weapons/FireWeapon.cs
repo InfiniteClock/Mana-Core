@@ -40,7 +40,7 @@ public class FireWeapon : Weapon
         weaponSide.SetTrigger("Equip");
         weaponSide.SetBool("IsFire", true);
         coreSide.SetTrigger("IsFire");
-        arms.SetBool("IsFire",true);
+        arms.SetBool($"IsFire.{side}",true);
         arms.SetBool($"WeaponDestroy.{side}", false);
         arms.SetTrigger($"FW_Equip.{side}");    
 
@@ -118,7 +118,7 @@ public class FireWeapon : Weapon
     {
         fireBlast.Blast();
         weaponSide.SetTrigger("Utility");
-        arms.SetTrigger($"FW_Utility.{side}");           
+        arms.SetTrigger($"FW_Utility.{side}");       
     }
     public override void SecondaryRelease()
     {
