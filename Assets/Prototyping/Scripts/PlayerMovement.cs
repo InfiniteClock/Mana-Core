@@ -597,10 +597,28 @@ public class PlayerMovement : MonoBehaviour
     }
 
     // Input Call Functions
-    private void OnCrouch(InputAction.CallbackContext context) => CrouchStart();
-    private void OnCrouchCancel(InputAction.CallbackContext context) => isCrouching = false;
-    private void OnJump(InputAction.CallbackContext context) => isJumping = true;
-    private void OnJumpCancel(InputAction.CallbackContext context) => isJumping = false;
+    private void OnCrouch(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.gamePaused)
+            CrouchStart();
+        else
+            Debug.Log("Cannot crouch - game is paused!");
+    }
+    private void OnCrouchCancel(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.gamePaused)
+            isCrouching = false;
+    }
+    private void OnJump(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.gamePaused)
+            isJumping = true;
+    }
+    private void OnJumpCancel(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.gamePaused)
+            isJumping = false;
+    }
 
     // Draw specialized Gizmos in Editor
     private void OnDrawGizmos()
