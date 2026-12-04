@@ -72,6 +72,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3991257905458773326}
   - component: {fileID: 8365202224991042557}
+  - component: {fileID: 1456508735362313441}
   m_Layer: 0
   m_Name: Checkpoint Area
   m_TagString: Untagged
@@ -117,6 +118,24 @@ CapsuleCollider:
   m_Height: 15
   m_Direction: 1
   m_Center: {x: 0, y: 2.5, z: 0}
+--- !u!114 &1456508735362313441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767447115198026595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9fb7631e3b043438ac79c4069fb45d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fountain
+  updatesPerSec: 1
+  respawnPoint: {fileID: 151806749190213282}
+  coreSpawnTime: 10
+  spawnOnAwake: 1
+  manaCoreSpawnPoint: {fileID: 1866807844118326806}
+  manaCorePrefab: {fileID: 6195750443292183592, guid: 3e0c7d57171f3994cb45454132bbcd54, type: 3}
 --- !u!1001 &327593685941984556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -204,9 +223,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ae5d0449e8bde4e9cce8cb614a368e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3255099223614629194}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ae5d0449e8bde4e9cce8cb614a368e, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 7660749407188985448}
   m_SourcePrefab: {fileID: 100100000, guid: 57ae5d0449e8bde4e9cce8cb614a368e, type: 3}
 --- !u!4 &216561759040240327 stripped
@@ -219,24 +235,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ae5d0449e8bde4e9cce8cb614a368e, type: 3}
   m_PrefabInstance: {fileID: 327593685941984556}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3255099223614629194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 597484965734031485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb9fb7631e3b043438ac79c4069fb45d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Fountain
-  updatesPerSec: 1
-  respawnPoint: {fileID: 151806749190213282}
-  coreSpawnTime: 10
-  spawnOnAwake: 1
-  manaCoreSpawnPoint: {fileID: 1866807844118326806}
-  manaCorePrefab: {fileID: 6195750443292183592, guid: 3e0c7d57171f3994cb45454132bbcd54, type: 3}
 --- !u!135 &7660749407188985448
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -19,7 +19,6 @@ public class PlayerHealth : MonoBehaviour
     public float respawnHealth;
     public Fountain checkpointFountain;
     public Transform defaultRespawnPoint;
-    public GameObject continueScreen;
 
     public bool isDead { get; private set; }
 
@@ -123,7 +122,7 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
         playerCam.SetActiveCam(false);
-        continueScreen.SetActive(true);
+        PauseManager.Instance.OnDie(true);
     }
     public void SetCheckpoint(Fountain newFountain)
     {
@@ -143,6 +142,7 @@ public class PlayerHealth : MonoBehaviour
     {
         Spawn(respawnPoint);
         playerCam.SetActiveCam(true);
+        PauseManager.Instance.OnDie(false);
     }
     private void Spawn(Transform spawnpoint)
     {
@@ -164,6 +164,5 @@ public class PlayerHealth : MonoBehaviour
 
         // Unkills the player
         isDead = false;
-        continueScreen.SetActive(false);
     }
 }
