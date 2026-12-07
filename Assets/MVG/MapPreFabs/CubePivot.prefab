@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6647134213628214198}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: CubePivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 1711531650795827549}
   - component: {fileID: 5282552892057246527}
   - component: {fileID: 7871323672743478478}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
