@@ -191,11 +191,11 @@ MonoBehaviour:
   ignoreTheseLayers:
     serializedVersion: 2
     m_Bits: 32768
-  lifeTime: 0.75
+  lifeTime: 1
   travelSpeed: 1
   spinSpeed: 0
   spinAxis: {x: 0, y: 0, z: 1}
-  damage: 2
+  damage: 8
   randomZRotation: 0
   isPiercing: 1
   isSticking: 0
