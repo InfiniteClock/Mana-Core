@@ -63,11 +63,18 @@ public class Projectile : MonoBehaviour
     public void Update()
     {
         if (!hasFired) return;
-        
+
         if (lifeTimer < lifeTime)
             lifeTimer += Time.deltaTime;
         else
-            Destroy(gameObject); 
+        {
+            if (explosionPrefab != null)
+            {
+                GameObject boom = Instantiate(explosionPrefab, transform.position, transform.rotation);
+            }
+
+            Destroy(gameObject);
+        }
         
     }
     protected void OnTriggerEnter(Collider other)

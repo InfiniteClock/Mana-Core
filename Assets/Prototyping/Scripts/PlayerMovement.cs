@@ -427,7 +427,10 @@ public class PlayerMovement : MonoBehaviour
         else if (OnSlope() && !exitingSlope)
         {
             // Requires 2x acceleration multiplier on slopes due to higher downward force and friction
-            rb.AddForce(GetSlopeMoveDirection() * moveSpeed * baseAccelMultiplier * 2f, ForceMode.Force);
+            if (isBlasting)
+                rb.AddForce(GetSlopeMoveDirection() * moveSpeed * baseAccelMultiplier * blastAirMultiplier * 2f, ForceMode.Force);
+            else
+                rb.AddForce(GetSlopeMoveDirection() * moveSpeed * baseAccelMultiplier * 2f, ForceMode.Force);
 
             if (rb.linearVelocity.y > 0)
             {
@@ -438,7 +441,10 @@ public class PlayerMovement : MonoBehaviour
         // On Ground
         else if (isGrounded)
         {
-            rb.AddForce(inputDirection.normalized * moveSpeed * baseAccelMultiplier, ForceMode.Force);
+            if (isBlasting)
+                rb.AddForce(inputDirection.normalized * moveSpeed * baseAccelMultiplier * blastAirMultiplier, ForceMode.Force);
+            else
+                rb.AddForce(inputDirection.normalized * moveSpeed * baseAccelMultiplier, ForceMode.Force);
         }
 
         // In Air
@@ -601,8 +607,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!PauseManager.Instance.gamePaused)
             CrouchStart();
-        else
-            Debug.Log("Cannot crouch - game is paused!");
     }
     private void OnCrouchCancel(InputAction.CallbackContext context)
     {
