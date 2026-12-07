@@ -312,7 +312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3db584c2ab5fd148b08c176560a9534, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManaCorePickup
-  element: 0
+  element: 5
   weaponPrefab: {fileID: 5486319530069041988, guid: e051ea60848e5cd43b62cc2145080ed2, type: 3}
   spinSpeed: 1
   gravity: -10
