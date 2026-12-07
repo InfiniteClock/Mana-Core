@@ -173,7 +173,7 @@ MonoBehaviour:
   isRightWeapon: 0
   target: {x: 0, y: 0, z: 0}
   playerVelocity: {x: 0, y: 0, z: 0}
-  maxAmmo: 50
+  maxAmmo: 20
   ammoPerShot: 1
   currentAmmo: 0
   projectileSpawnPoint: {fileID: 9186704060849732737}
@@ -195,7 +195,7 @@ MonoBehaviour:
   fullHeal: 10
   emptyHeal: 0
   usingCircularDistribution: 1
-  maxAbilityCharges: 1
+  maxAbilityCharges: 4
   displayedMaxCharges: 0
   slashRate: 2
   cloakSlashScaleMulti: 1

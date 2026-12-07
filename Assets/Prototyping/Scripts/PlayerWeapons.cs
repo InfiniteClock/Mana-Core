@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -31,9 +30,12 @@ public class PlayerWeapons : MonoBehaviour
     public Slider leftUtilitySlider;
     public Slider rightConsumeTimerSlider;
     public Slider leftConsumeTimerSlider;
+    public GameObject utilityPipPrefab;
     public GameObject leftUtilityIcon;
-
     public GameObject rightUtilityIcon;
+
+    private List<Image> rightUtilityPips;
+    private List<Image> leftUtilityPips;
 
     [Header("HUD Ability Icons")]
     public Image RightAbility;
@@ -394,6 +396,23 @@ public class PlayerWeapons : MonoBehaviour
             rightUtilitySlider.value = rightWeapon.displayedMaxCharges;
             rightUtilityIcon.GetComponent<Image>().color = weapon.uiColor;
             RightAbility.color = weapon.uiColor;
+
+            // Utility Pips
+            rightUtilityPips = new List<Image>();
+            for (int i = 1; i < rightWeapon.displayedMaxCharges; i++)
+            {
+                GameObject pip = Instantiate(utilityPipPrefab, rightUtilityIcon.transform.parent.parent);
+                Image pipImg = pip.GetComponent<Image>();
+                pipImg.color = weapon.uiColor;
+                rightUtilityPips.Add(pipImg);
+            }
+            float angleBetweenPips = 90f / (rightUtilityPips.Count + 1);
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                float angle = angleBetweenPips * (i + 1);
+                Vector3 pipDir = Quaternion.Euler(0f, 0f, -angle) * Vector3.left;
+                rightUtilityPips[i].transform.localPosition = pipDir.normalized * (130f + (70f * angle / 90f));
+            }
         }
         else
         {
@@ -412,7 +431,25 @@ public class PlayerWeapons : MonoBehaviour
             leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
             leftUtilitySlider.value = leftWeapon.displayedMaxCharges;
             leftUtilityIcon.GetComponent<Image>().color = leftWeapon.uiColor;
-           
+
+            // Utility Pips
+            leftUtilityPips = new List<Image>();
+            for (int i = 1; i < leftWeapon.displayedMaxCharges; i++)
+            {
+                GameObject pip = Instantiate(utilityPipPrefab, leftUtilityIcon.transform.parent.parent);
+                Image pipImg = pip.GetComponent<Image>();
+                pipImg.color = weapon.uiColor;
+                leftUtilityPips.Add(pipImg);
+            }
+            float angleBetweenPips = 90f / (leftUtilityPips.Count + 1);
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                float angle = angleBetweenPips * (i + 1);
+                Vector3 pipDir = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
+                RectTransform parentRect = leftUtilityIcon.GetComponent<RectTransform>();
+                Vector3 parentOffset = new Vector3(parentRect.rect.width, parentRect.rect.height, 0f);
+                leftUtilityPips[i].transform.localPosition = parentOffset + pipDir.normalized * 10f;
+            }
         }
         weapon.InitiateReticle(reticleParent, toRightHand);
 
