@@ -1577,7 +1577,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 401, y: 50}
-  m_SizeDelta: {x: 118, y: 130}
+  m_SizeDelta: {x: 118, y: 118}
   m_Pivot: {x: 0, y: 0}
 --- !u!1 &1369065258491436594
 GameObject:
@@ -3233,7 +3233,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -401, y: 50}
-  m_SizeDelta: {x: 118, y: 130}
+  m_SizeDelta: {x: 118, y: 118}
   m_Pivot: {x: 1, y: 0}
 --- !u!1 &2854181304081203338
 GameObject:
@@ -16859,8 +16859,8 @@ MonoBehaviour:
   rightConsumeTimerSlider: {fileID: 7053314958974547230}
   leftConsumeTimerSlider: {fileID: 5196935430766790503}
   utilityPipPrefab: {fileID: 299399879772765978, guid: 3bc1d615f58128d4f98801e5c184f955, type: 3}
-  leftUtilityIcon: {fileID: 906737800412517627}
-  rightUtilityIcon: {fileID: 2328710569787164431}
+  leftUtilityIcon: {fileID: 1342514163712652428}
+  rightUtilityIcon: {fileID: 7158708322591653457}
   RightAbility: {fileID: 8858619190621987759}
   LeftAbility: {fileID: 2352172217144995541}
   RightAbilityIcon: {fileID: 5350631527482772547}

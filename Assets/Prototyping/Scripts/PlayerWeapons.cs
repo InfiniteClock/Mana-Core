@@ -31,8 +31,8 @@ public class PlayerWeapons : MonoBehaviour
     public Slider rightConsumeTimerSlider;
     public Slider leftConsumeTimerSlider;
     public GameObject utilityPipPrefab;
-    public GameObject leftUtilityIcon;
-    public GameObject rightUtilityIcon;
+    public Image leftUtilityIcon;
+    public Image rightUtilityIcon;
 
     private List<Image> rightUtilityPips;
     private List<Image> leftUtilityPips;
@@ -182,8 +182,13 @@ public class PlayerWeapons : MonoBehaviour
         // Run the right weapon's cooldown timer
         if (rightAbilityCharges < rightWeapon.displayedMaxCharges)
         {
+            // Ensure that the cooldown is never below zero
+            if (rightWeapon.Ability.cooldownTimer < 0f) rightWeapon.Ability.cooldownTimer += rightWeapon.Ability.cooldown;
+
+            // If we aren't at max cooldown, count up the cooldown
             if (rightWeapon.Ability.cooldownTimer < rightWeapon.Ability.cooldown)
                 rightWeapon.Ability.cooldownTimer += Time.deltaTime;
+            // Otherwise, gain an ability charge and check if we have any more charges to cooldown on
             else
             {
                 GainAbilityCharge(true);
@@ -193,13 +198,18 @@ public class PlayerWeapons : MonoBehaviour
             }
         }
         else
-            rightWeapon.Ability.cooldownTimer = 0f;
+            rightWeapon.Ability.cooldownTimer = rightWeapon.Ability.cooldown;
 
         // Run the left weapon's cooldown timer
         if (leftAbilityCharges < leftWeapon.displayedMaxCharges)
         {
+            // Ensure that the cooldown is never below zero
+            if (leftWeapon.Ability.cooldownTimer < 0f) leftWeapon.Ability.cooldownTimer += leftWeapon.Ability.cooldown;
+
+            // If we aren't at max cooldown, count up the cooldown
             if (leftWeapon.Ability.cooldownTimer < leftWeapon.Ability.cooldown)
                 leftWeapon.Ability.cooldownTimer += Time.deltaTime;
+            // Otherwise, gain an ability charge and check if we have any more charges to cooldown on
             else
             {
                 GainAbilityCharge(false);
@@ -209,7 +219,7 @@ public class PlayerWeapons : MonoBehaviour
             }
         }
         else
-            leftWeapon.Ability.cooldownTimer = 0f;
+            leftWeapon.Ability.cooldownTimer = leftWeapon.Ability.cooldown;
 
         // If both weapons are same, countdown buffer timer
         if (hasTwinWeapons)
@@ -221,9 +231,14 @@ public class PlayerWeapons : MonoBehaviour
     private void DisplayUIChanges()
     {
         rightAmmoSlider.value = rightWeapon.currentAmmo;
-        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown + rightAbilityCharges;
+        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer;
+        //if (rightAbilityCharges < 1) rightUtilityIcon.fillAmount = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown;
+        //else rightUtilityIcon.fillAmount = 1f;
+
         leftAmmoSlider.value = leftWeapon.currentAmmo;
-        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown + leftAbilityCharges;
+        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer;
+        //if (leftAbilityCharges < 1) leftUtilityIcon.fillAmount = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown;
+        //else leftUtilityIcon.fillAmount = 1f;
     }
     private void EquipOrConsume()
     {
@@ -330,6 +345,13 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(rightWeapon.reticle.gameObject);
             Destroy(rightWeapon.gameObject);
 
+            // Clear the utility pips
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                Destroy(rightUtilityPips[i]);
+            }
+            rightUtilityPips.Clear();
+
             // Equips the empty hand in its place
             EquipNewWeapon(emptyHandPrefab, true);
 
@@ -364,6 +386,13 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(leftWeapon.reticle.gameObject);
             Destroy(leftWeapon.gameObject);
 
+            // Clear the utility pips
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                Destroy(leftUtilityPips[i]);
+            }
+            leftUtilityPips.Clear();
+
             // Equips the empty hand in its place
             EquipNewWeapon(emptyHandPrefab, false);
 
@@ -378,6 +407,8 @@ public class PlayerWeapons : MonoBehaviour
     }
     public void EquipToHand(Weapon weapon, bool toRightHand)
     {
+        weapon.InitiateReticle(reticleParent, toRightHand);
+
         // Equips a selected weapon to the specified hand
         if (toRightHand)
         {
@@ -389,21 +420,24 @@ public class PlayerWeapons : MonoBehaviour
             rightAmmoSlider.value = weapon.currentAmmo;
             rightAmmoSlider.fillRect.GetComponent<Image>().color = weapon.uiColor;
 
+            // Initializes weapon with important references to player
+            weapon.EquipWeapon(playerMovement);
+
             // Get and set ability stats
             rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges;
             rightAbilityCharges = rightWeapon.maxAbilityCharges;
-            rightUtilitySlider.maxValue = rightWeapon.displayedMaxCharges;
-            rightUtilitySlider.value = rightWeapon.displayedMaxCharges;
-            rightUtilityIcon.GetComponent<Image>().color = weapon.uiColor;
-            RightAbility.color = weapon.uiColor;
-
+            RightAbility.color = rightWeapon.uiColor;
+            rightUtilitySlider.maxValue = rightWeapon.Ability.cooldown;
+            rightUtilitySlider.value = rightWeapon.Ability.cooldown;
+            rightUtilityIcon.color = rightWeapon.uiColor;
+            
             // Utility Pips
             rightUtilityPips = new List<Image>();
             for (int i = 1; i < rightWeapon.displayedMaxCharges; i++)
             {
                 GameObject pip = Instantiate(utilityPipPrefab, rightUtilityIcon.transform.parent.parent);
                 Image pipImg = pip.GetComponent<Image>();
-                pipImg.color = weapon.uiColor;
+                pipImg.color = rightWeapon.uiColor;
                 rightUtilityPips.Add(pipImg);
             }
             float angleBetweenPips = 90f / (rightUtilityPips.Count + 1);
@@ -411,7 +445,7 @@ public class PlayerWeapons : MonoBehaviour
             {
                 float angle = angleBetweenPips * (i + 1);
                 Vector3 pipDir = Quaternion.Euler(0f, 0f, -angle) * Vector3.left;
-                rightUtilityPips[i].transform.localPosition = pipDir.normalized * (130f + (70f * angle / 90f));
+                rightUtilityPips[i].transform.localPosition = pipDir.normalized * 170f;
             }
         }
         else
@@ -424,13 +458,16 @@ public class PlayerWeapons : MonoBehaviour
             leftAmmoSlider.value = weapon.currentAmmo;
             leftAmmoSlider.fillRect.GetComponent<Image>().color= weapon.uiColor;
 
+            // Initializes weapon with important references to player
+            weapon.EquipWeapon(playerMovement);
+
             // Get and set ability stats
             leftWeapon.displayedMaxCharges = leftWeapon.maxAbilityCharges;
             leftAbilityCharges = leftWeapon.maxAbilityCharges;
-            LeftAbility.color = weapon.uiColor;
-            leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
-            leftUtilitySlider.value = leftWeapon.displayedMaxCharges;
-            leftUtilityIcon.GetComponent<Image>().color = leftWeapon.uiColor;
+            LeftAbility.color = leftWeapon.uiColor;
+            leftUtilitySlider.maxValue = leftWeapon.Ability.cooldown;
+            leftUtilitySlider.value = leftWeapon.Ability.cooldown;
+            leftUtilityIcon.color = leftWeapon.uiColor;
 
             // Utility Pips
             leftUtilityPips = new List<Image>();
@@ -446,39 +483,66 @@ public class PlayerWeapons : MonoBehaviour
             {
                 float angle = angleBetweenPips * (i + 1);
                 Vector3 pipDir = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
-                RectTransform parentRect = leftUtilityIcon.GetComponent<RectTransform>();
-                Vector3 parentOffset = new Vector3(parentRect.rect.width, parentRect.rect.height, 0f);
-                leftUtilityPips[i].transform.localPosition = parentOffset + pipDir.normalized * 10f;
+                leftUtilityPips[i].transform.localPosition = pipDir.normalized * 170f;
             }
         }
-        weapon.InitiateReticle(reticleParent, toRightHand);
-
-        // Initializes weapon with important references to player
-        weapon.EquipWeapon(playerMovement);
+        
     }
     public void GainAbilityCharge(bool usedRightWeapon)
     {
-        if (hasTwinWeapons)
-        {
-            rightAbilityCharges++;
-            leftAbilityCharges++;
-        }
-        else if (usedRightWeapon)
+        if (usedRightWeapon)
             rightAbilityCharges++;
         else
             leftAbilityCharges++;
+
+        UpdateAbilityCharges(usedRightWeapon);
     }
     public void UseAbilityCharge(bool usedRightWeapon)
     {
-        if (hasTwinWeapons)
+        if (usedRightWeapon)
         {
             rightAbilityCharges--;
-            leftAbilityCharges--;
+            rightWeapon.Ability.cooldownTimer -= rightWeapon.Ability.cooldown;
         }
-        else if (usedRightWeapon)
-            rightAbilityCharges--;
         else
+        {
             leftAbilityCharges--;
+            leftWeapon.Ability.cooldownTimer -= leftWeapon.Ability.cooldown;
+        }
+        UpdateAbilityCharges(usedRightWeapon);
+    }
+    private void UpdateAbilityCharges(bool usedRightWeapon)
+    {
+        if (usedRightWeapon)
+        {
+            if (rightAbilityCharges < 1) rightUtilityIcon.color = Color.darkSlateGray;
+            else rightUtilityIcon.color = rightWeapon.uiColor;
+
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                // If there are less charges than the pip count, then pips above that count are greyed out
+                if (i + 2 > rightAbilityCharges)
+                    rightUtilityPips[i].color = Color.darkSlateGray;
+                // All other pips have a charge and are therefore colored
+                else
+                    rightUtilityPips[i].color = rightWeapon.uiColor;
+            }
+        }
+        else
+        {
+            if (leftAbilityCharges < 1) leftUtilityIcon.color = Color.darkSlateGray;
+            else leftUtilityIcon.color = leftWeapon.uiColor;
+
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                // If there are less charges than the pip count, then pips above that count are greyed out
+                if (i + 2 > leftAbilityCharges)
+                    leftUtilityPips[i].color = Color.darkSlateGray;
+                // All other pips have a charge and are therefore colored
+                else
+                    leftUtilityPips[i].color = leftWeapon.uiColor;
+            }
+        }
     }
     /// <summary>
     /// Returns the amount of remaining ability charges for that hand's ability
