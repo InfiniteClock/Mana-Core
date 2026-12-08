@@ -82,7 +82,7 @@ public class Health : MonoBehaviour
         if (currentHealth > 0)
         {
             hurtDirection = origin;
-            Debug.Log("Hurt from: " + hurtDirection.ToString());
+            //Debug.Log("Hurt from: " + hurtDirection.ToString());
             flashRoutine ??= StartCoroutine(DamageFeedback(flashDuration));
         }
         // Triggers death 

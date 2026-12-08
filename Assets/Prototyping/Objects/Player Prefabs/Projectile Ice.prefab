@@ -140,9 +140,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
-  m_Interpolate: 1
+  m_Interpolate: 2
   m_Constraints: 0
-  m_CollisionDetection: 1
+  m_CollisionDetection: 2
 --- !u!114 &4464504053620320309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,11 +158,11 @@ MonoBehaviour:
   ignoreTheseLayers:
     serializedVersion: 2
     m_Bits: 65728
-  lifeTime: 10
+  lifeTime: 15
   travelSpeed: 50
   spinSpeed: 0
   spinAxis: {x: 0, y: 0, z: 0}
-  damage: 6
+  damage: 5
   randomZRotation: 0
   isPiercing: 0
   isSticking: 1

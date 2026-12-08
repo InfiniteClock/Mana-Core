@@ -6,6 +6,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class FlyerEnemy : Enemy
 {
+    public float modelHeight;
     public float maxHeight;
     public float minHeight;
     public float rollTime;
@@ -24,27 +25,25 @@ public class FlyerEnemy : Enemy
 
         meshAgent = GetComponent<NavMeshAgent>();
         agentRadius = meshAgent.radius;
+        meshAgent.updateRotation = false;
     }
-    public void ChangeHeight(float additionalHeight)
+    public void ChangeHeight(float newHeight)
     {
-        // Clamp the additional height to keep flyer within height restrictions
-        if (meshAgent.baseOffset + additionalHeight > maxHeight)
-            additionalHeight = maxHeight - meshAgent.baseOffset;
-        if (meshAgent.baseOffset + additionalHeight < minHeight)
-            additionalHeight = meshAgent.baseOffset - minHeight;
+        // Clamp the new height to keep flyer within height restrictions
+        newHeight = Mathf.Clamp(newHeight, minHeight, maxHeight);
 
         // Check that there is nothing in the way
         // If going up...
-        if (additionalHeight > 0)
+        if (newHeight > meshAgent.baseOffset)
         {
-            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (additionalHeight + agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
-                additionalHeight = hit.distance;
+            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (newHeight + agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
+                newHeight = hit.distance - modelHeight;
         }
         // If going down...
-        else if (additionalHeight < 0)
+        else if (newHeight < meshAgent.baseOffset)
         {
-            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (additionalHeight - agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
-                additionalHeight = -hit.distance;
+            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (newHeight - agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
+                newHeight = -hit.distance + modelHeight;
         }
 
         if (heightCheckRoutine != null)
@@ -53,7 +52,7 @@ public class FlyerEnemy : Enemy
             heightCheckRoutine = null;
         }
 
-        heightCheckRoutine ??= StartCoroutine(AdjustHeight(additionalHeight));
+        heightCheckRoutine ??= StartCoroutine(AdjustHeight(newHeight));
     }
     private IEnumerator AdjustHeight(float newHeight)
     {
@@ -64,13 +63,12 @@ public class FlyerEnemy : Enemy
         
         while (timer < timeToHeight)
         {
-            float currentHeight = Mathf.Lerp(startHeight, startHeight + newHeight, timer / timeToHeight);
-            meshAgent.baseOffset = currentHeight;
+            meshAgent.baseOffset = Mathf.Lerp(startHeight, startHeight + newHeight, timer / timeToHeight);
 
             timer += Time.deltaTime;
             yield return null;
         }
-        meshAgent.baseOffset = startHeight + newHeight;
+        meshAgent.baseOffset = newHeight;
 
         heightCheckRoutine = null;
     }

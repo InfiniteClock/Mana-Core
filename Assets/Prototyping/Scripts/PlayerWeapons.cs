@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,6 +8,7 @@ public class PlayerWeapons : MonoBehaviour
 {
     [Header("References")]
     public Camera playerCam;
+    public LayerMask targetableLayers;
     public Transform rightHand;
     public Transform leftHand;
     public Weapon rightWeapon;
@@ -30,9 +30,12 @@ public class PlayerWeapons : MonoBehaviour
     public Slider leftUtilitySlider;
     public Slider rightConsumeTimerSlider;
     public Slider leftConsumeTimerSlider;
-    public GameObject leftUtilityIcon;
+    public GameObject utilityPipPrefab;
+    public Image leftUtilityIcon;
+    public Image rightUtilityIcon;
 
-    public GameObject rightUtilityIcon;
+    private List<Image> rightUtilityPips;
+    private List<Image> leftUtilityPips;
 
     [Header("HUD Ability Icons")]
     public Image RightAbility;
@@ -153,7 +156,7 @@ public class PlayerWeapons : MonoBehaviour
         leftWeapon.playerVelocity = rb.linearVelocity;
 
         // Determines target based on what camera is looking at
-        Physics.Raycast(playerCam.transform.position, playerCam.transform.forward, out hit);
+        Physics.Raycast(playerCam.transform.position, playerCam.transform.forward, out hit, 200f, targetableLayers);
 
         if (hit.point == Vector3.zero || hit.distance > 200f)
             hit.point = playerCam.transform.forward * 200f;
@@ -179,8 +182,13 @@ public class PlayerWeapons : MonoBehaviour
         // Run the right weapon's cooldown timer
         if (rightAbilityCharges < rightWeapon.displayedMaxCharges)
         {
+            // Ensure that the cooldown is never below zero
+            if (rightWeapon.Ability.cooldownTimer < 0f) rightWeapon.Ability.cooldownTimer += rightWeapon.Ability.cooldown;
+
+            // If we aren't at max cooldown, count up the cooldown
             if (rightWeapon.Ability.cooldownTimer < rightWeapon.Ability.cooldown)
                 rightWeapon.Ability.cooldownTimer += Time.deltaTime;
+            // Otherwise, gain an ability charge and check if we have any more charges to cooldown on
             else
             {
                 GainAbilityCharge(true);
@@ -190,13 +198,18 @@ public class PlayerWeapons : MonoBehaviour
             }
         }
         else
-            rightWeapon.Ability.cooldownTimer = 0f;
+            rightWeapon.Ability.cooldownTimer = rightWeapon.Ability.cooldown;
 
         // Run the left weapon's cooldown timer
         if (leftAbilityCharges < leftWeapon.displayedMaxCharges)
         {
+            // Ensure that the cooldown is never below zero
+            if (leftWeapon.Ability.cooldownTimer < 0f) leftWeapon.Ability.cooldownTimer += leftWeapon.Ability.cooldown;
+
+            // If we aren't at max cooldown, count up the cooldown
             if (leftWeapon.Ability.cooldownTimer < leftWeapon.Ability.cooldown)
                 leftWeapon.Ability.cooldownTimer += Time.deltaTime;
+            // Otherwise, gain an ability charge and check if we have any more charges to cooldown on
             else
             {
                 GainAbilityCharge(false);
@@ -206,7 +219,7 @@ public class PlayerWeapons : MonoBehaviour
             }
         }
         else
-            leftWeapon.Ability.cooldownTimer = 0f;
+            leftWeapon.Ability.cooldownTimer = leftWeapon.Ability.cooldown;
 
         // If both weapons are same, countdown buffer timer
         if (hasTwinWeapons)
@@ -218,9 +231,14 @@ public class PlayerWeapons : MonoBehaviour
     private void DisplayUIChanges()
     {
         rightAmmoSlider.value = rightWeapon.currentAmmo;
-        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown + rightAbilityCharges;
+        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer;
+        //if (rightAbilityCharges < 1) rightUtilityIcon.fillAmount = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown;
+        //else rightUtilityIcon.fillAmount = 1f;
+
         leftAmmoSlider.value = leftWeapon.currentAmmo;
-        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown + leftAbilityCharges;
+        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer;
+        //if (leftAbilityCharges < 1) leftUtilityIcon.fillAmount = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown;
+        //else leftUtilityIcon.fillAmount = 1f;
     }
     private void EquipOrConsume()
     {
@@ -327,6 +345,13 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(rightWeapon.reticle.gameObject);
             Destroy(rightWeapon.gameObject);
 
+            // Clear the utility pips
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                Destroy(rightUtilityPips[i]);
+            }
+            rightUtilityPips.Clear();
+
             // Equips the empty hand in its place
             EquipNewWeapon(emptyHandPrefab, true);
 
@@ -361,6 +386,13 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(leftWeapon.reticle.gameObject);
             Destroy(leftWeapon.gameObject);
 
+            // Clear the utility pips
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                Destroy(leftUtilityPips[i]);
+            }
+            leftUtilityPips.Clear();
+
             // Equips the empty hand in its place
             EquipNewWeapon(emptyHandPrefab, false);
 
@@ -375,6 +407,8 @@ public class PlayerWeapons : MonoBehaviour
     }
     public void EquipToHand(Weapon weapon, bool toRightHand)
     {
+        weapon.InitiateReticle(reticleParent, toRightHand);
+
         // Equips a selected weapon to the specified hand
         if (toRightHand)
         {
@@ -386,13 +420,33 @@ public class PlayerWeapons : MonoBehaviour
             rightAmmoSlider.value = weapon.currentAmmo;
             rightAmmoSlider.fillRect.GetComponent<Image>().color = weapon.uiColor;
 
+            // Initializes weapon with important references to player
+            weapon.EquipWeapon(playerMovement);
+
             // Get and set ability stats
             rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges;
             rightAbilityCharges = rightWeapon.maxAbilityCharges;
-            rightUtilitySlider.maxValue = rightWeapon.displayedMaxCharges;
-            rightUtilitySlider.value = rightWeapon.displayedMaxCharges;
-            rightUtilityIcon.GetComponent<Image>().color = weapon.uiColor;
-            RightAbility.color = weapon.uiColor;
+            RightAbility.color = rightWeapon.uiColor;
+            rightUtilitySlider.maxValue = rightWeapon.Ability.cooldown;
+            rightUtilitySlider.value = rightWeapon.Ability.cooldown;
+            rightUtilityIcon.color = rightWeapon.uiColor;
+            
+            // Utility Pips
+            rightUtilityPips = new List<Image>();
+            for (int i = 1; i < rightWeapon.displayedMaxCharges; i++)
+            {
+                GameObject pip = Instantiate(utilityPipPrefab, rightUtilityIcon.transform.parent.parent);
+                Image pipImg = pip.GetComponent<Image>();
+                pipImg.color = rightWeapon.uiColor;
+                rightUtilityPips.Add(pipImg);
+            }
+            float angleBetweenPips = 90f / (rightUtilityPips.Count + 1);
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                float angle = angleBetweenPips * (i + 1);
+                Vector3 pipDir = Quaternion.Euler(0f, 0f, -angle) * Vector3.left;
+                rightUtilityPips[i].transform.localPosition = pipDir.normalized * 170f;
+            }
         }
         else
         {
@@ -404,78 +458,91 @@ public class PlayerWeapons : MonoBehaviour
             leftAmmoSlider.value = weapon.currentAmmo;
             leftAmmoSlider.fillRect.GetComponent<Image>().color= weapon.uiColor;
 
+            // Initializes weapon with important references to player
+            weapon.EquipWeapon(playerMovement);
+
             // Get and set ability stats
             leftWeapon.displayedMaxCharges = leftWeapon.maxAbilityCharges;
             leftAbilityCharges = leftWeapon.maxAbilityCharges;
-            LeftAbility.color = weapon.uiColor;
-            leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
-            leftUtilitySlider.value = leftWeapon.displayedMaxCharges;
-            leftUtilityIcon.GetComponent<Image>().color = leftWeapon.uiColor;
-           
+            LeftAbility.color = leftWeapon.uiColor;
+            leftUtilitySlider.maxValue = leftWeapon.Ability.cooldown;
+            leftUtilitySlider.value = leftWeapon.Ability.cooldown;
+            leftUtilityIcon.color = leftWeapon.uiColor;
+
+            // Utility Pips
+            leftUtilityPips = new List<Image>();
+            for (int i = 1; i < leftWeapon.displayedMaxCharges; i++)
+            {
+                GameObject pip = Instantiate(utilityPipPrefab, leftUtilityIcon.transform.parent.parent);
+                Image pipImg = pip.GetComponent<Image>();
+                pipImg.color = weapon.uiColor;
+                leftUtilityPips.Add(pipImg);
+            }
+            float angleBetweenPips = 90f / (leftUtilityPips.Count + 1);
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                float angle = angleBetweenPips * (i + 1);
+                Vector3 pipDir = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
+                leftUtilityPips[i].transform.localPosition = pipDir.normalized * 170f;
+            }
         }
-        weapon.InitiateReticle(reticleParent, toRightHand);
-
-        // Initializes weapon with important references to player
-        weapon.EquipWeapon(playerMovement);
-
-        // Checks if both weapons are the same, with a delay in case this is a weapon swap
-        //Invoke(nameof(CheckTwinWeapons), 0.01f);
-    }
-    // Removed for simplicity
-    private void CheckTwinWeapons()
-    {
-        hasTwinWeapons = rightWeapon.coreType == leftWeapon.coreType;
-
-        // Set the ability charges based on if both weapons are the same, then based on whether it is left or right weapon
-        if (hasTwinWeapons)
-        {
-            rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges + leftWeapon.maxAbilityCharges;
-            leftWeapon.displayedMaxCharges = rightWeapon.displayedMaxCharges;
-            // Ensures we cannot surpass the min of 0 and maximum amount of charges across both weapons
-            rightAbilityCharges = Mathf.Clamp(rightAbilityCharges + leftAbilityCharges, 0, rightWeapon.displayedMaxCharges);
-            leftAbilityCharges = rightAbilityCharges;
-        }
-        else
-        {
-            rightWeapon.displayedMaxCharges = rightWeapon.maxAbilityCharges;
-            leftWeapon.displayedMaxCharges = leftWeapon.maxAbilityCharges;
-            // Ensures we never have more ability charges than able when we swap off of twin weapons
-            rightAbilityCharges = Mathf.Min(rightAbilityCharges, rightWeapon.maxAbilityCharges);
-            leftAbilityCharges = Mathf.Min(leftAbilityCharges, leftWeapon.maxAbilityCharges);
-        }
-
-        // Have to set both side's abilities again on each weapon switch to ensure neither gets missed when swapping from twin to untwinned or vice versa
-        rightUtilitySlider.maxValue = rightWeapon.displayedMaxCharges;
-        rightUtilitySlider.value = rightWeapon.Ability.cooldownTimer / rightWeapon.Ability.cooldown + rightAbilityCharges;
-        rightUtilitySlider.fillRect.GetComponent<Image>().color = rightWeapon.uiColor;
-        leftUtilitySlider.maxValue = leftWeapon.displayedMaxCharges;
-        leftUtilitySlider.value = leftWeapon.Ability.cooldownTimer / leftWeapon.Ability.cooldown + leftAbilityCharges;
-        leftUtilitySlider.fillRect.GetComponent<Image>().color = leftWeapon.uiColor;
         
     }
     public void GainAbilityCharge(bool usedRightWeapon)
     {
-        if (hasTwinWeapons)
-        {
-            rightAbilityCharges++;
-            leftAbilityCharges++;
-        }
-        else if (usedRightWeapon)
+        if (usedRightWeapon)
             rightAbilityCharges++;
         else
             leftAbilityCharges++;
+
+        UpdateAbilityCharges(usedRightWeapon);
     }
     public void UseAbilityCharge(bool usedRightWeapon)
     {
-        if (hasTwinWeapons)
+        if (usedRightWeapon)
         {
             rightAbilityCharges--;
-            leftAbilityCharges--;
+            rightWeapon.Ability.cooldownTimer -= rightWeapon.Ability.cooldown;
         }
-        else if (usedRightWeapon)
-            rightAbilityCharges--;
         else
+        {
             leftAbilityCharges--;
+            leftWeapon.Ability.cooldownTimer -= leftWeapon.Ability.cooldown;
+        }
+        UpdateAbilityCharges(usedRightWeapon);
+    }
+    private void UpdateAbilityCharges(bool usedRightWeapon)
+    {
+        if (usedRightWeapon)
+        {
+            if (rightAbilityCharges < 1) rightUtilityIcon.color = Color.darkSlateGray;
+            else rightUtilityIcon.color = rightWeapon.uiColor;
+
+            for (int i = 0; i < rightUtilityPips.Count; i++)
+            {
+                // If there are less charges than the pip count, then pips above that count are greyed out
+                if (i + 2 > rightAbilityCharges)
+                    rightUtilityPips[i].color = Color.darkSlateGray;
+                // All other pips have a charge and are therefore colored
+                else
+                    rightUtilityPips[i].color = rightWeapon.uiColor;
+            }
+        }
+        else
+        {
+            if (leftAbilityCharges < 1) leftUtilityIcon.color = Color.darkSlateGray;
+            else leftUtilityIcon.color = leftWeapon.uiColor;
+
+            for (int i = 0; i < leftUtilityPips.Count; i++)
+            {
+                // If there are less charges than the pip count, then pips above that count are greyed out
+                if (i + 2 > leftAbilityCharges)
+                    leftUtilityPips[i].color = Color.darkSlateGray;
+                // All other pips have a charge and are therefore colored
+                else
+                    leftUtilityPips[i].color = leftWeapon.uiColor;
+            }
+        }
     }
     /// <summary>
     /// Returns the amount of remaining ability charges for that hand's ability
@@ -485,123 +552,6 @@ public class PlayerWeapons : MonoBehaviour
     public int GetAbilityCharges(bool usedRightWeapon)
     {
         return usedRightWeapon ? rightAbilityCharges : leftAbilityCharges;
-    }
-
-    // Removed from old controls
-    private void CheckPrimaryStart(bool isRightWeapon)
-    {
-        // Check if player is holding consume input first
-        if (isEquippingLeft)
-        {
-            // Only allows the consume coroutine to start if its not already running for that hand
-            if (isRightWeapon)
-                rightConsumeRoutine ??= StartCoroutine(ConsumeWeapon(isRightWeapon));
-            else
-                leftConsumeRoutine ??= StartCoroutine(ConsumeWeapon(isRightWeapon));
-        }
-
-        // Check if player is holding swap input next
-        else if (isEquippingRight)
-        {
-            // Ensure that there is a core to pickup
-            if (nearestCore != null)
-            {
-                // Check which hand we want to equip it to, but only equip if the hand is empty
-                if (isRightWeapon)
-                {
-                    if (rightWeapon.coreType == CoreTypes.Empty)
-                    {
-                        EquipNewWeapon(nearestCore.weaponPrefab, isRightWeapon);
-                        nearestCore.PickThisUp();
-                        isEquippingRight = false;
-                    }
-                }
-                else
-                {
-                    if (leftWeapon.coreType == CoreTypes.Empty)
-                    {
-                        EquipNewWeapon(nearestCore.weaponPrefab, isRightWeapon);
-                        nearestCore.PickThisUp();
-                        isEquippingRight = false;
-                    }
-                }
-            }
-        }
-
-        // Regular shooting otherwise
-        else
-        {
-            if (isRightWeapon)
-                rightWeapon.PrimaryBegin();
-            else
-                leftWeapon.PrimaryBegin();
-        }
-    }
-    // Removed from old controls
-    private IEnumerator ConsumeWeapon(bool isRightWeapon)
-    {
-        Debug.Log("Consuming...");
-
-        if (isRightWeapon && rightWeapon.coreType != CoreTypes.Empty)
-        {
-            rightConsumeTimerSlider.gameObject.SetActive(true);
-        } 
-        else if (!isRightWeapon && leftWeapon.coreType != CoreTypes.Empty)
-        {
-            leftConsumeTimerSlider.gameObject.SetActive(true);
-        }
-
-        float consumeTimer = 0f;
-        while (isEquippingLeft && consumeTimer < consumeHoldTime)
-        {
-            consumeTimer += Time.deltaTime;
-            if (isRightWeapon)
-            {
-                rightConsumeTimerSlider.value = consumeTimer;
-            }
-            else
-            {
-                leftConsumeTimerSlider.value = consumeTimer;
-            }
-            yield return null;
-        }
-
-        // Only completes the coroutine if consume button is still being held at end of timer
-        if (isEquippingLeft)
-        {
-            if (AudioManager.Instance != null)
-                AudioManager.Instance.PlaySFX(coreCrushSFX);
-
-            // Destroys the existing weapon
-            if (isRightWeapon)
-            {
-                playerHealth.TakeHealing(rightWeapon.GetHealValue());
-                Destroy(rightWeapon.reticle.gameObject);
-                Destroy(rightWeapon.gameObject);
-            }
-            else
-            {
-                playerHealth.TakeHealing(leftWeapon.GetHealValue());
-                Destroy(leftWeapon.reticle.gameObject);
-                Destroy(leftWeapon.gameObject);
-            }
-            // Equips the empty hand in its place
-            EquipNewWeapon(emptyHandPrefab, isRightWeapon);
-
-            //Weapon.weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("Equip.R");
-        }
-
-        // Resets the coroutine and allowing it to trigger again
-        if (isRightWeapon)
-        {
-            rightConsumeTimerSlider.gameObject.SetActive(false);
-            rightConsumeRoutine = null;
-        }
-        else 
-        {
-            leftConsumeTimerSlider.gameObject.SetActive(false);
-            leftConsumeRoutine = null;
-        }            
     }
     // Removed from old controls
     private void SwapWeapons()

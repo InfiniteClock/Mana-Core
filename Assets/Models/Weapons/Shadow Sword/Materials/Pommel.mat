@@ -58,7 +58,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Directional_Random: 0
-    - _MaterializationAmount: 1.02
+    - _MaterializationAmount: 0
     - _NormalsStrength: 0.5
     m_Colors:
     - _MaterializationColor: {r: 3.6886053, g: 0.23174484, b: 3.6886053, a: 1}

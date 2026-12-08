@@ -46,16 +46,14 @@ public class Projectile : MonoBehaviour
         // Set the excluded layers for every collider in the projectile
         selfColliders = new List<Collider>();
         selfColliders = GetComponentsInChildren<Collider>().ToList<Collider>();        
-        for (int i = 0; i < selfColliders.Count; i++)
-        {
-            selfColliders[i].excludeLayers = ignoreTheseLayers;
-        }
-        
+                
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlaySFX(launchSFX, transform);
         
         rb = GetComponent<Rigidbody>();
         hitColliders = new List<Collider>();
+
+        rb.excludeLayers = ignoreTheseLayers;
     }
     protected virtual void Start()
     {
@@ -65,11 +63,18 @@ public class Projectile : MonoBehaviour
     public void Update()
     {
         if (!hasFired) return;
-        
+
         if (lifeTimer < lifeTime)
             lifeTimer += Time.deltaTime;
         else
-            Destroy(gameObject); 
+        {
+            if (explosionPrefab != null)
+            {
+                GameObject boom = Instantiate(explosionPrefab, transform.position, transform.rotation);
+            }
+
+            Destroy(gameObject);
+        }
         
     }
     protected void OnTriggerEnter(Collider other)

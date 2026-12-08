@@ -173,7 +173,7 @@ MonoBehaviour:
   isRightWeapon: 0
   target: {x: 0, y: 0, z: 0}
   playerVelocity: {x: 0, y: 0, z: 0}
-  maxAmmo: 20
+  maxAmmo: 30
   ammoPerShot: 1
   currentAmmo: 0
   projectileSpawnPoint: {fileID: 5108551783996909161}
@@ -197,14 +197,15 @@ MonoBehaviour:
   usingCircularDistribution: 1
   maxAbilityCharges: 2
   displayedMaxCharges: 0
-  fireRate: 2
+  fireRate: 3
   rechargeTime: 2
-  maxChargeDamage: 18
+  maxChargeDamage: 15
   maxChargeScaleMulti: 3
   maxChargeAmmoPerShot: 3
   maxChargeBloomMulti: 3
-  minAbilityHoldTime: 0.25
+  minAbilityHoldTime: 0.4
   maxDistanceToSpawnPlatform: 20
+  speedReduction: 0.1
   spawnableLayers:
     serializedVersion: 2
     m_Bits: 1024
@@ -221,7 +222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IcePlatform
   abilitySFX: 
-  cooldown: 20
+  cooldown: 5
   cooldownTimer: 0
   platformPrefab: {fileID: 2832094706627889914, guid: 167acd08458d3f4409e0dc18d580c28e, type: 3}
   summonTime: 0.25

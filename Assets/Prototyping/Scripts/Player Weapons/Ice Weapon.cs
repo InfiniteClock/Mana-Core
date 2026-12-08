@@ -14,6 +14,8 @@ public class IceWeapon : Weapon
     [Header("Platform Spawning")]
     public float minAbilityHoldTime;
     public float maxDistanceToSpawnPlatform;
+    [Tooltip("The multiplier into the player's horizontal velocity to slow them down when spawning a platform beneath them.")]
+    public float speedReduction;
     public LayerMask spawnableLayers;
 
     private IcePlatform icePlatform;
@@ -135,6 +137,7 @@ public class IceWeapon : Weapon
             chargeTimer += Time.deltaTime;
             yield return null;
         }
+        // Projectile has fully charged
         mountedProjectile.transform.localScale = startingScale * maxChargeScaleMulti;
         mountedProjectile.damage = maxChargeDamage;
 
@@ -178,11 +181,13 @@ public class IceWeapon : Weapon
             spawnpoint = hitInfo.point;
             upwards = Vector3.up;
             icePlatform.SpawnPlatform(spawnpoint, upwards);
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x * speedReduction, rb.linearVelocity.y, rb.linearVelocity.z * speedReduction);
         }
         // Spawn the floating version of the platform under the player
         else
         {
             icePlatform.SpawnPlatform(spawnpoint, upwards, true);
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x * speedReduction, rb.linearVelocity.y, rb.linearVelocity.z * speedReduction);
         }
 
         isPressingUtility = false;
