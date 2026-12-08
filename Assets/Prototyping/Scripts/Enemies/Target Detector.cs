@@ -22,9 +22,10 @@ public class TargetDetector : MonoBehaviour
     private float loseTimer;
     private PlayerMovement targetPlayer;
     private Coroutine searchRoutine;
-    
+
 
     [Header("Searching")]
+    public float searchTurnSpeed;
     public float timeToDetect;
     public float timeToLoseDetection;
     [Tooltip("Degrees of rotation in either direction to search. At 360+, does a full spin instead of back and forth.")]
@@ -116,19 +117,25 @@ public class TargetDetector : MonoBehaviour
             // Must have behaviour graph component
             if (nearbyEnemies[i].TryGetComponent(out BehaviorGraphAgent enemyAgent))
             {
-                // Must have a current target variable within that graph
-                if (enemyAgent.GetVariable("CurrentTarget", out BlackboardVariable<GameObject> target))
+                // Must be able to see the target
+                if (enemyAgent.GetVariable("SeeTarget", out BlackboardVariable<bool> seeTarget))
                 {
-                    // The current target must not be null to be considered
-                    if (target != null && target.Value != null)
+                    if (!seeTarget) continue;
+
+                    // Must have a current target variable within that graph
+                    if (enemyAgent.GetVariable("CurrentTarget", out BlackboardVariable<GameObject> target))
                     {
-                        // The current target must be closer to this enemy than any others we have detected who also have one
-                        if (positionOfInterest == eyePoint.position)
+                        // The current target must not be null to be considered
+                        if (target != null && target.Value != null)
                         {
-                            // This is our most useful ally and we should follow to their target
-                            positionOfInterest = target.Value.transform.position;
-                            // We have our target to be interested in, so no need to check the remaining enemies
-                            break;
+                            // The current target must be closer to this enemy than any others we have detected who also have one
+                            if (positionOfInterest == eyePoint.position)
+                            {
+                                // This is our most useful ally and we should follow to their target
+                                positionOfInterest = target.Value.transform.position;
+                                // We have our target to be interested in, so no need to check the remaining enemies
+                                break;
+                            }
                         }
                     }
                 }
@@ -227,22 +234,24 @@ public class TargetDetector : MonoBehaviour
     private IEnumerator Search(float searchTime)
     {
         float timer = 0f;
-        float currentRotation = 0f;
+        float currentRotation = eyePoint.localEulerAngles.y;
 
         // Gets a random direction to start the search pattern in
         int direction = Random.Range(0, 2) * 2 - 1;
 
         while (isSearching && timer < searchTime)
         {
+            // Rotates in the current direction by set speed
             if (currentRotation < searchSwivelRadius)
             {
-                currentRotation += headTurnSpeed * Time.deltaTime;
+                currentRotation += searchTurnSpeed * Time.deltaTime;
             }
+            // If the search swivel is a full circle or more, then no need to flip direction. Just reset the rotation
             else if (searchSwivelRadius >= 360f)
             {
-                // No need to flip direction, just reset the rotation
                 currentRotation = 0f;
             }
+            // Otherwise flip the direction so it can continue the other way
             else
             {
                 // Flips the direction
@@ -278,13 +287,12 @@ public class TargetDetector : MonoBehaviour
     }
     public void SetConfused()
     {
+        // If not already confused, become confused
         if (!isConfused)
-        {
             isConfused = true;
-            // Allows resetting the confusion timer just slightly before it would otherwise end if still in the effect
-            if (confusionTimer <= 0.1f) 
-                confusionTimer = confusionDuration;
-        }
+        // Allows resetting the confusion timer just slightly before it would otherwise end if still in the effect
+        else if (confusionTimer <= 0.1f)
+            confusionTimer = confusionDuration;
     }
     private bool CheckConfusion()
     {

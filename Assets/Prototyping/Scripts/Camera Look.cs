@@ -71,6 +71,7 @@ public class CameraLook : MonoBehaviour
     public void SetActiveCam(bool active)
     {
         Cursor.lockState = active ? CursorLockMode.Locked : CursorLockMode.None;
+        isActive = active;
     }
 
 }
