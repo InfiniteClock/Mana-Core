@@ -173,7 +173,7 @@ MonoBehaviour:
   isRightWeapon: 0
   target: {x: 0, y: 0, z: 0}
   playerVelocity: {x: 0, y: 0, z: 0}
-  maxAmmo: 50
+  maxAmmo: 20
   ammoPerShot: 1
   currentAmmo: 0
   projectileSpawnPoint: {fileID: 9186704060849732737}
@@ -195,7 +195,7 @@ MonoBehaviour:
   fullHeal: 10
   emptyHeal: 0
   usingCircularDistribution: 1
-  maxAbilityCharges: 1
+  maxAbilityCharges: 2
   displayedMaxCharges: 0
   slashRate: 2
   cloakSlashScaleMulti: 1
@@ -217,7 +217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowCloak
   abilitySFX: WeaponShadowUtility
-  cooldown: 5
+  cooldown: 9
   cooldownTimer: 0
   rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   invisibilityFeatureName: Invisibility VFX
