@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -8,15 +9,16 @@ public class CameraLook : MonoBehaviour
     public float mouseYSensitivity = 100f;
     public Transform orientation;
     public Slider sensitivitySlider;
+    
 
     private float sensitivityValue;
     private InputAction lookInput;
     private float xRotation = 0f;
     private float yRotation = 0f;
-    private InputAction escInput;
-    public GameObject pauseMenu;
+    
 
     public bool isActive { get; private set; }
+    
     private void Start()
     {
         if (sensitivitySlider != null)
@@ -25,16 +27,11 @@ public class CameraLook : MonoBehaviour
         SetActiveCam(true);
 
         lookInput = InputSystem.actions.FindAction("Look");
-        escInput = InputSystem.actions.FindAction("Quit Game");
-
-        escInput.performed += OnEscape;
-    }
-    private void OnDisable()
-    {
-        escInput.performed -= OnEscape;
     }
     private void LateUpdate()
     {
+        if (PauseManager.Instance.gamePaused) return;
+
         HandleRotation();
     }
     public void HandleRotation()
@@ -66,36 +63,15 @@ public class CameraLook : MonoBehaviour
         if (sensitivitySlider != null)
             sensitivityValue = sensitivitySlider.value;
     }
-    public void PauseGame()
+    public void PauseGame(bool isPaused)
     {
-        if (isActive)
-        {
-            pauseMenu.SetActive(true);
-            SetActiveCam(false);
-        }
-        else
-        {
-            pauseMenu.SetActive(false);
-            SetActiveCam(true);
-        }
-        
-    }
-    public void ResumeGame()
-    {
-        SetActiveCam(true);
+        isActive = !isPaused;
+        SetActiveCam(!isPaused);
     }
     public void SetActiveCam(bool active)
     {
+        Cursor.lockState = active ? CursorLockMode.Locked : CursorLockMode.None;
         isActive = active;
-        if (isActive)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.None;
-        }
     }
 
-    public void OnEscape(InputAction.CallbackContext context) => PauseGame();
 }

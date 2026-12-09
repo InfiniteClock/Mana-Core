@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6847387472229699562}
   - component: {fileID: 4464504053620320309}
   m_Layer: 0
-  m_Name: Fodder Projectile Explosion
+  m_Name: FP Explosion 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cbd37d152b6973e42a1ae5038ada194f, type: 2}
+  - {fileID: 2100000, guid: 1e071266355badf49af6223655f615aa, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156,38 +156,16 @@ MonoBehaviour:
   ignoreTheseLayers:
     serializedVersion: 2
     m_Bits: 32768
-  lifeTime: 0.25
+  lifeTime: 0.3
   travelSpeed: 0
-  speedCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   spinSpeed: 0
   spinAxis: {x: 0, y: 0, z: 0}
   damage: 2
   randomZRotation: 0
   isPiercing: 1
+  isSticking: 0
   explosionPrefab: {fileID: 0}
   origin: {x: 0, y: 0, z: 0}
+  hasFired: 1
   launchSFX: 
   hitSFX: 

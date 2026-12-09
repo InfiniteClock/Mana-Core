@@ -441,7 +441,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: IsFire
+    m_ConditionEvent: IsFire.L
     m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: FW_Equip.L
@@ -601,7 +601,7 @@ AnimatorStateTransition:
     m_ConditionEvent: FW_Equip.R
     m_EventTreshold: 0
   - m_ConditionMode: 1
-    m_ConditionEvent: IsFire
+    m_ConditionEvent: IsFire.R
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -6714856148647449862}
@@ -798,7 +798,7 @@ AnimatorStateTransition:
     m_ConditionEvent: FW_Consumption.R
     m_EventTreshold: 0
   - m_ConditionMode: 1
-    m_ConditionEvent: IsFire
+    m_ConditionEvent: IsFire.L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -4725724806423783108}
@@ -808,7 +808,7 @@ AnimatorStateTransition:
   serializedVersion: 3
   m_TransitionDuration: 0
   m_TransitionOffset: 0
-  m_ExitTime: 0.99504006
+  m_ExitTime: 1
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -1038,7 +1038,13 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: IsFire
+  - m_Name: IsFire.L
+    m_Type: 4
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
+  - m_Name: IsFire.R
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -1341,10 +1347,10 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: IsFire
+    m_ConditionEvent: FW_Consumption.L
     m_EventTreshold: 0
   - m_ConditionMode: 1
-    m_ConditionEvent: FW_Consumption.L
+    m_ConditionEvent: IsFire.L
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2760591139169824240}
@@ -1359,7 +1365,7 @@ AnimatorStateTransition:
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
+  m_CanTransitionToSelf: 0
 --- !u!1102 &2760591139169824240
 AnimatorState:
   serializedVersion: 6
