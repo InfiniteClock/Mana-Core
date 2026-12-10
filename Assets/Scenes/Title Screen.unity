@@ -136,7 +136,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &91818706
 BoxCollider:
@@ -650,7 +650,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &327324302
 BoxCollider:
@@ -797,6 +797,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rubble_Type1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5926378489724325871, guid: 9e08fdb1c2ff2f8438d1f25cb83ad096, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -819,7 +823,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &365526439
 BoxCollider:
@@ -970,6 +974,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GreyBox_PillarType1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4065171122777374203, guid: 1f13292997ff1dc4bb66fbcc4ae54577, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7856642834504982163, guid: 1f13292997ff1dc4bb66fbcc4ae54577, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1101,7 +1109,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &471013534
 BoxCollider:
@@ -1331,6 +1339,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rubble_Type1 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5926378489724325871, guid: 9e08fdb1c2ff2f8438d1f25cb83ad096, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1525,10 +1537,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 1498736117}
+    m_SelectOnDown: {fileID: 1498736117}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -1938,6 +1950,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GreyBox_PillarType1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4065171122777374203, guid: 1f13292997ff1dc4bb66fbcc4ae54577, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7856642834504982163, guid: 1f13292997ff1dc4bb66fbcc4ae54577, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1998,6 +2014,10 @@ PrefabInstance:
     - target: {fileID: 5926378489724325871, guid: 9e08fdb1c2ff2f8438d1f25cb83ad096, type: 3}
       propertyPath: m_Name
       value: Rubble_Type1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5926378489724325871, guid: 9e08fdb1c2ff2f8438d1f25cb83ad096, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2158,7 +2178,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &1308160730
 BoxCollider:
@@ -2426,6 +2446,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Shadow Sword
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5e04b7392dbbfff48b8d1f033d0225e2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4350241257044303449, guid: 5e04b7392dbbfff48b8d1f033d0225e2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6534025266907112029, guid: 5e04b7392dbbfff48b8d1f033d0225e2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160156401179562350, guid: 5e04b7392dbbfff48b8d1f033d0225e2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7712539794660677826, guid: 5e04b7392dbbfff48b8d1f033d0225e2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2528,7 +2568,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -2731,10 +2771,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 844442502}
+    m_SelectOnDown: {fileID: 844442502}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -2829,7 +2869,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &1513292048
 BoxCollider:
@@ -2941,7 +2981,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &1583365551
 BoxCollider:
@@ -3053,7 +3093,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &1660907907
 BoxCollider:
@@ -3227,7 +3267,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!65 &1718025110
 BoxCollider:
