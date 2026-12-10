@@ -365,7 +365,7 @@ public class PlayerWeapons : MonoBehaviour
             rightConsumeTimerSlider.gameObject.SetActive(false);
             
             weaponAnimators[(int)CharacterAnimators.WisperR].SetTrigger("Consumed");
-            weaponAnimators[(int)CharacterAnimators.IceL].SetTrigger("Consumed");
+            weaponAnimators[(int)CharacterAnimators.IceR].SetTrigger("Consumed");
 
             // Reset the consume timer
             consumeRightTimer = 0f;

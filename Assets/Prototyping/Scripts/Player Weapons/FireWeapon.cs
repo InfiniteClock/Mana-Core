@@ -38,6 +38,7 @@ public class FireWeapon : Weapon
         }
 
         arms.SetBool($"IsShadow.{side}",false);
+        arms.SetBool($"IsIce.{side}",false);
 
         weaponSide.SetTrigger("Equip");
         weaponSide.SetBool("IsFire", true);

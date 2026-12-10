@@ -48,6 +48,7 @@ public class ShadowWeapon : Weapon
         }
 
         arms.SetBool($"IsFire.{side}",false);
+        arms.SetBool($"IsIce.{side}",false);
 
 
 
