@@ -27,7 +27,8 @@ public class PlayerHealth : MonoBehaviour
     private Coroutine respawnRoutine;
 
     [Header("Feedback")]
-    public Slider healthBar;
+    public Slider rightHealthBar;
+    public Slider leftHealthBar;
     public Transform damageMarkerParent;
     public GameObject damageMarkerPrefab;
     [Tooltip("The duration in seconds of the hitmarker, per point of damage taken")]
@@ -56,7 +57,8 @@ public class PlayerHealth : MonoBehaviour
             iFrameTimer = 0f;
 
         currentHealth -= dmg;
-        healthBar.value = currentHealth;
+        rightHealthBar.value = currentHealth;
+        leftHealthBar.value = currentHealth;
 
         StartCoroutine(DamageMarker(dmgOrigin, dmg));
 
@@ -111,11 +113,12 @@ public class PlayerHealth : MonoBehaviour
 
         while (timer < healDelay)
         {
-            healthBar.value = Mathf.Lerp(startHealth, healTarget, timer / healDelay);
+            rightHealthBar.value = Mathf.Lerp(startHealth, healTarget, timer / healDelay);
             timer += Time.deltaTime;
             yield return null;
         }
-        healthBar.value = healTarget;
+        rightHealthBar.value = healTarget;
+        leftHealthBar.value= healTarget;
         healRoutine = null;
     }
     public void TriggerDeath()
@@ -146,11 +149,13 @@ public class PlayerHealth : MonoBehaviour
     }
     private void Spawn(Transform spawnpoint)
     {
-        healthBar.maxValue = maxHealth;
+        rightHealthBar.maxValue = maxHealth;
+        leftHealthBar.maxValue = maxHealth;
 
         // Set current health to max by default
         currentHealth = maxHealth;
-        healthBar.value = currentHealth;
+        rightHealthBar.value = currentHealth;
+        leftHealthBar.value = currentHealth;
 
         // Respawn at the set spawnpoint, or the default spawnpoint if no set spawnpoint. Set the camera orientation to match spawnpoint's
         if (spawnpoint == null)

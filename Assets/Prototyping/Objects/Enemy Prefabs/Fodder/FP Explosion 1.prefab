@@ -160,7 +160,7 @@ MonoBehaviour:
   travelSpeed: 0
   spinSpeed: 0
   spinAxis: {x: 0, y: 0, z: 0}
-  damage: 2
+  damage: 0.5
   randomZRotation: 0
   isPiercing: 1
   isSticking: 0

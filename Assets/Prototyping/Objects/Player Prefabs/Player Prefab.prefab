@@ -4426,7 +4426,7 @@ Transform:
   m_GameObject: {fileID: 3562600828390441450}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.651929, y: -1.7610872, z: -1.1885428}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5692,7 +5692,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 1000
-  field of view: 45
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -17753,7 +17753,8 @@ MonoBehaviour:
   respawnHealth: 15
   checkpointFountain: {fileID: 0}
   defaultRespawnPoint: {fileID: 0}
-  healthBar: {fileID: 104249856670600730}
+  rightHealthBar: {fileID: 5779416261202102962}
+  leftHealthBar: {fileID: 104249856670600730}
   damageMarkerParent: {fileID: 8159551968650519274}
   damageMarkerPrefab: {fileID: 5868738716574823648, guid: cc5b4592155819e488fc4f21cd145572, type: 3}
   damageMarkerDuration: 1
