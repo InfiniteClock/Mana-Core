@@ -621,7 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 103a18db39f91cf4d9211ad9b3781752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 10
+  maxHealth: 20
   corpseDuration: 1
   flashInterval: 0.05
   flashDuration: 0.2
@@ -700,7 +700,7 @@ NavMeshAgent:
   m_Radius: 1.5
   m_Speed: 15
   m_Acceleration: 8
-  avoidancePriority: 50
+  avoidancePriority: 60
   m_AngularSpeed: 2160
   m_StoppingDistance: 0.2
   m_AutoTraverseOffMeshLink: 1
@@ -851,7 +851,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7544039887132473905}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
