@@ -605,22 +605,22 @@ public class PlayerMovement : MonoBehaviour
     // Input Call Functions
     private void OnCrouch(InputAction.CallbackContext context)
     {
-        if (!PauseManager.Instance.gamePaused)
+        if (!PauseManager.Instance.GamePaused)
             CrouchStart();
     }
     private void OnCrouchCancel(InputAction.CallbackContext context)
     {
-        if (!PauseManager.Instance.gamePaused)
+        if (!PauseManager.Instance.GamePaused)
             isCrouching = false;
     }
     private void OnJump(InputAction.CallbackContext context)
     {
-        if (!PauseManager.Instance.gamePaused)
+        if (!PauseManager.Instance.GamePaused)
             isJumping = true;
     }
     private void OnJumpCancel(InputAction.CallbackContext context)
     {
-        if (!PauseManager.Instance.gamePaused)
+        if (!PauseManager.Instance.GamePaused)
             isJumping = false;
     }
 
