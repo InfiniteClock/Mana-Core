@@ -53,6 +53,11 @@ public class PauseManager : MonoBehaviour
         cancelInput.performed -= OnCancel;
         navigateInput.performed -= OnNavigate;
     }
+    private void Update()
+    {
+        if (GamePaused && eventSystem.currentSelectedGameObject == null && CurrentMenu != null)
+            eventSystem.SetSelectedGameObject(CurrentMenu.firstSelectedOnOpen.gameObject);
+    }
     public static void SetCurrentMenu(MenuControl menu)
     {
         Instance.CurrentMenu = menu;
@@ -68,7 +73,8 @@ public class PauseManager : MonoBehaviour
 
         pauseMenu.OpenCloseMenu(setPause);
 
-        cameraLook.PauseGame(setPause);
+        if (cameraLook != null)
+            cameraLook.PauseGame(setPause);
 
         Debug.Log("Pause State set to: " + GamePaused);
     }

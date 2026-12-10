@@ -28,8 +28,6 @@ public class ServantAnimationController : MonoBehaviour
     void Update()
     {
 
-
-
         if (TurnOnDebugger)
         {
         Debug.Log(fPrimaryState.Value);
@@ -39,6 +37,7 @@ public class ServantAnimationController : MonoBehaviour
         if (fSecondaryState.Value == FodderSecondaryState.Melee)
         {
             animationController.SetInteger("Current State", 4);
+            return;
         }
 
         if(fSecondaryState.Value == FodderSecondaryState.Prime)
@@ -50,7 +49,7 @@ public class ServantAnimationController : MonoBehaviour
         if(animationController.GetFloat("SpeedMagnitude") >= 0.2f)
         {
 
-            if(fSecondaryState.Value == FodderSecondaryState.Prime && exploded)
+            if(fSecondaryState.Value == FodderSecondaryState.Prime)
             {
                 animationController.SetInteger("Current State", 3);
                 return;
@@ -65,7 +64,7 @@ public class ServantAnimationController : MonoBehaviour
         {
             animationController.SetBool("Alerted", true);
 
-            if(animationController.GetFloat("SpeedMagnitude") <= 0.1f)
+            if(animationController.GetFloat("SpeedMagnitude") <= 0.1f && fSecondaryState.Value != FodderSecondaryState.Melee && fSecondaryState.Value != FodderSecondaryState.Prime)
             {
                 animationController.SetInteger("Current State", 1);
             }
@@ -96,6 +95,7 @@ public class ServantAnimationController : MonoBehaviour
     private void SelfExplosion()
     {
         exploded = true;
+        return;
     }
 
 }

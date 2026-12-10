@@ -226,7 +226,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: 2.1208, z: -10.46}
-  m_LocalScale: {x: 9.187778, y: 14.269364, z: -0.78793216}
+  m_LocalScale: {x: 9.187778, y: 14.269364, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -740,7 +740,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.1011, y: 3.839, z: -7.5041}
-  m_LocalScale: {x: 9.187778, y: 8.677963, z: -0.78793216}
+  m_LocalScale: {x: 9.187778, y: 8.677963, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -913,7 +913,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.5856, y: 3.839, z: 8.33}
-  m_LocalScale: {x: 12.561356, y: 8.677963, z: -0.78793216}
+  m_LocalScale: {x: 12.561356, y: 8.677963, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1199,7 +1199,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: 8.64, z: -7.5041}
-  m_LocalScale: {x: 9.187778, y: 8.677963, z: -0.78793216}
+  m_LocalScale: {x: 9.187778, y: 8.677963, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1265,7 +1265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 844442500}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &718000865
@@ -2268,7 +2268,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10.74, y: 3.839, z: -7.5041}
-  m_LocalScale: {x: 9.187778, y: 8.677963, z: -0.78793216}
+  m_LocalScale: {x: 9.187778, y: 8.677963, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3183,7 +3183,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.15, y: 3.839, z: 0.43}
-  m_LocalScale: {x: 0.8767826, y: 8.677963, z: -16.988903}
+  m_LocalScale: {x: 0.8767826, y: 8.677963, z: 17}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3357,7 +3357,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.257, y: 3.839, z: 0.6572}
-  m_LocalScale: {x: 0.8767826, y: 8.677963, z: -16.988903}
+  m_LocalScale: {x: 0.8767826, y: 8.677963, z: 17}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3401,7 +3401,7 @@ Transform:
   m_GameObject: {fileID: 1749476105}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1424.6101, y: 545.0627, z: 440.53653}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3419,7 +3419,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4c0da2d4fd4d5d4988dfb61d79301d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  SceneIndex: 0
+  SceneIndex: 1
+  defaultSelection: {fileID: 844442502}
 --- !u!1 &2044401138
 GameObject:
   m_ObjectHideFlags: 0

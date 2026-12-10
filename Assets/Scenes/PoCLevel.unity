@@ -28993,6 +28993,14 @@ PrefabInstance:
       propertyPath: manaCorePrefab
       value: 
       objectReference: {fileID: 6195750443292183592, guid: dae9755b75a316446aed82a5fed49122, type: 3}
+    - target: {fileID: 2104735147485863238, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a023432aed4943e4eb45351257ca8efd, type: 2}
+    - target: {fileID: 3290641397929750930, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
+      propertyPath: projectile
+      value: 
+      objectReference: {fileID: 7930782499964670024, guid: 19a56f8da4374614887483876fcdbb03, type: 3}
     - target: {fileID: 3579573027307403831, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: target
       value: 
@@ -29047,7 +29055,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8647456478046316399, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34620,7 +34628,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.1
+  m_VoxelSize: 0.13333334
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 5aac795142024364ba2a94ed2bdc9c2b, type: 2}
   m_BuildHeightMesh: 0
@@ -40545,6 +40553,10 @@ PrefabInstance:
       propertyPath: manaCorePrefab
       value: 
       objectReference: {fileID: 6195750443292183592, guid: dae9755b75a316446aed82a5fed49122, type: 3}
+    - target: {fileID: 3290641397929750930, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
+      propertyPath: projectile
+      value: 
+      objectReference: {fileID: 7930782499964670024, guid: 19a56f8da4374614887483876fcdbb03, type: 3}
     - target: {fileID: 4083749818898222472, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: managedReferences[6388994078526931712].m_Value
       value: 3
@@ -40595,7 +40607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8647456478046316399, guid: bdbc4ca96ac15bc4c82fb9bf02433d57, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
