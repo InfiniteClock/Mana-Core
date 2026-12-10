@@ -43,7 +43,7 @@ public class FlyerEnemy : Enemy
     }
     public void ChangeHeight(float newHeight)
     {
-        Debug.Log("Attempting height change to: " + newHeight);
+        //Debug.Log("Attempting height change to: " + newHeight);
         
         // Check that there is nothing in the way going up. Don't need to check down because of minimum height restrictions
         if (newHeight > meshAgent.height)
@@ -67,7 +67,7 @@ public class FlyerEnemy : Enemy
     }
     private IEnumerator AdjustHeight(float newHeight)
     {
-        Debug.Log("Changing height to: " + newHeight);
+        //Debug.Log("Changing height to: " + newHeight);
         float startHeight = meshAgent.height;
         float timer = 0f;
         float timeToHeight = newHeight / climbSpeed;
