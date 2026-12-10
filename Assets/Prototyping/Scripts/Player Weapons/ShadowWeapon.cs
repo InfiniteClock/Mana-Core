@@ -47,10 +47,14 @@ public class ShadowWeapon : Weapon
             coreSide = weaponAnimators[(int)CharacterAnimators.CoreL];
         }
 
+        arms.SetBool($"IsFire.{side}",false);
+
+
+
         swordSide.SetTrigger("Equip");
         swordSide.SetBool("NotShadow", false);
         coreSide.SetTrigger("IsShadow");
-        arms.SetBool("IsShadow",true);
+        arms.SetBool($"IsShadow.{side}",true);
         arms.SetBool($"WeaponDestroy.{side}", false);
         arms.SetTrigger($"Equip.{side}");
 

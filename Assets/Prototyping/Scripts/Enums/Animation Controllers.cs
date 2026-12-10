@@ -7,4 +7,6 @@ public enum CharacterAnimators
         SwordL = 4,
         WisperR = 5,
         WisperL = 6,
+        IceR = 7,
+        IceL = 8
     }
