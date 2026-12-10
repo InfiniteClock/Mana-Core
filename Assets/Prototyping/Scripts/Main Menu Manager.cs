@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
-    public int SceneIndex;
+    
     public Selectable defaultSelection;
     private EventSystem eventSystem;
 
@@ -13,9 +13,9 @@ public class MainMenuManager : MonoBehaviour
     {
         eventSystem = FindAnyObjectByType<EventSystem>();
     }
-    public void StartGame()
+    public void StartGame(int sceneIndex)
     {
-        SceneManager.LoadScene(SceneIndex);
+        SceneManager.LoadScene(sceneIndex);
     }
     private void Update()
     {
