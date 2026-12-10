@@ -7,8 +7,6 @@ public class FlyerWeapon : EnemyWeapon
 
     private IEnumerator WindShoot()
     {
-
-
         while (isShooting)
         {
             if (canShoot)

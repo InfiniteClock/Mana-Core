@@ -32,14 +32,13 @@ public partial class SetLocationAction : Action
 
         // Get the average position along the line between target and self
         Vector3 newPos = CurrentTarget.Value + direction * (MinDistance.Value + MaxDistance.Value / 2f);
-        NavMeshHit hit;
-
+        
         for (int i = 0; i < 30; i++)
         {
             // Pick a random point within range of the newPos and check if it is on the navmesh
             Vector3 randomPoint = newPos + UnityEngine.Random.insideUnitSphere * MathF.Abs(MaxDistance.Value - MinDistance.Value) / 2f;
 
-            if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 1.0f, NavMesh.AllAreas))
             {
                 Position.Value = hit.position;
                 return Status.Success;
