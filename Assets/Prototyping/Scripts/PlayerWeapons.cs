@@ -265,7 +265,8 @@ public class PlayerWeapons : MonoBehaviour
             {
                 ConsumeRightWeapon();
                 weaponAnimators[(int)CharacterAnimators.WisperR].SetBool("Consumption", true);
-                weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.R", true);
+                weaponAnimators[(int)CharacterAnimators.IceR].SetBool("Consumption", true);
+                weaponAnimators[(int)CharacterAnimators.Arms].SetBool("Consumption.R", true);
             }
         }
         // Consume the weapon still if out of ammo
@@ -279,9 +280,11 @@ public class PlayerWeapons : MonoBehaviour
             rightConsumeTimerSlider.gameObject.SetActive(false);
             consumeRightTimer = 0f;          
             weaponAnimators[(int)CharacterAnimators.WisperR].SetBool("Consumption", false);
-            weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.R", false);
+            weaponAnimators[(int)CharacterAnimators.IceR].SetBool("Consumption", false);
+            weaponAnimators[(int)CharacterAnimators.Arms].SetBool("Consumption.R", false);
             weaponAnimators[(int)CharacterAnimators.WisperR].SetTrigger("Consumption_Canceled");
-            weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("FW_Cosumption_Canceled.R");
+            weaponAnimators[(int)CharacterAnimators.IceR].SetTrigger("Consumption_Canceled");
+            weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("Cosumption_Canceled.R");
         }
 
         // Run the timers for the Left Equip Button Controls
@@ -304,7 +307,8 @@ public class PlayerWeapons : MonoBehaviour
             {
                 ConsumeLeftWeapon();
                 weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("Consumption", true);
-                weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.L", true);
+                weaponAnimators[(int)CharacterAnimators.IceL].SetBool("Consumption", true);
+                weaponAnimators[(int)CharacterAnimators.Arms].SetBool("Consumption.L", true);
             }
         }
         // Consume the weapon still if out of ammo
@@ -318,9 +322,11 @@ public class PlayerWeapons : MonoBehaviour
             leftConsumeTimerSlider.gameObject.SetActive(false);
             consumeLeftTimer = 0f;
             weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("Consumption", false);
-            weaponAnimators[(int)CharacterAnimators.Arms].SetBool("FW_Consumption.L", false);
+            weaponAnimators[(int)CharacterAnimators.IceL].SetBool("Consumption", false);
+            weaponAnimators[(int)CharacterAnimators.Arms].SetBool("Consumption.L", false);
             weaponAnimators[(int)CharacterAnimators.WisperL].SetTrigger("Consumption_Canceled");
-            weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("FW_Cosumption_Canceled.L");
+            weaponAnimators[(int)CharacterAnimators.IceL].SetTrigger("Consumption_Canceled");
+            weaponAnimators[(int)CharacterAnimators.Arms].SetTrigger("Cosumption_Canceled.L");
         }
     }
     private void ConsumeRightWeapon()
@@ -359,6 +365,7 @@ public class PlayerWeapons : MonoBehaviour
             rightConsumeTimerSlider.gameObject.SetActive(false);
             
             weaponAnimators[(int)CharacterAnimators.WisperR].SetTrigger("Consumed");
+            weaponAnimators[(int)CharacterAnimators.IceR].SetTrigger("Consumed");
 
             // Reset the consume timer
             consumeRightTimer = 0f;
@@ -400,6 +407,7 @@ public class PlayerWeapons : MonoBehaviour
             leftConsumeTimerSlider.gameObject.SetActive(false);
 
             weaponAnimators[(int)CharacterAnimators.WisperL].SetTrigger("Consumed");
+            weaponAnimators[(int)CharacterAnimators.IceL].SetTrigger("Consumed");
 
             // Reset the consume timer
             consumeLeftTimer = 0f;
@@ -615,6 +623,7 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(rightWeapon.gameObject);
             weaponAnimators[(int)CharacterAnimators.SwordR].SetTrigger("NotShadow");
             weaponAnimators[(int)CharacterAnimators.WisperR].SetBool("IsFire", false);
+            weaponAnimators[(int)CharacterAnimators.IceR].SetBool("IsIce", false);
             weaponAnimators[(int)CharacterAnimators.Arms].SetBool("WeaponDestroy.R", true);
         }
 
@@ -625,6 +634,7 @@ public class PlayerWeapons : MonoBehaviour
             Destroy(leftWeapon.gameObject);
             weaponAnimators[(int)CharacterAnimators.SwordL].SetTrigger("NotShadow");
             weaponAnimators[(int)CharacterAnimators.WisperL].SetBool("IsFire", false);
+            weaponAnimators[(int)CharacterAnimators.IceL].SetBool("IsIce", false);
             weaponAnimators[(int)CharacterAnimators.Arms].SetBool("WeaponDestroy.L", true);
 
         }
@@ -672,18 +682,60 @@ public class PlayerWeapons : MonoBehaviour
         }
     }
 
-    private void OnRightPrimaryStart(InputAction.CallbackContext context) => rightWeapon.PrimaryBegin();
-    private void OnRightPrimaryRelease(InputAction.CallbackContext context) => rightWeapon.PrimaryRelease();
-    private void OnRightSecondaryStart(InputAction.CallbackContext context) => rightWeapon.SecondaryBegin();
-    private void OnRightSecondaryRelease(InputAction.CallbackContext context) => rightWeapon.SecondaryRelease();
-    private void OnLeftPrimaryStart(InputAction.CallbackContext context) => leftWeapon.PrimaryBegin();
-    private void OnLeftPrimaryRelease(InputAction.CallbackContext context) => leftWeapon.PrimaryRelease();
-    private void OnLeftSecondaryStart(InputAction.CallbackContext context) => leftWeapon.SecondaryBegin();
-    private void OnLeftSecondaryRelease(InputAction.CallbackContext context) => leftWeapon.SecondaryRelease();
-    private void OnRightEquipStart(InputAction.CallbackContext context) => isEquippingRight = true;
-    private void OnRightEquipRelease(InputAction.CallbackContext context) => isEquippingRight = false;
-    private void OnLeftEquipStart(InputAction.CallbackContext context) => isEquippingLeft = true;
-    private void OnLeftEquipRelease(InputAction.CallbackContext context) => isEquippingLeft = false;
+    private void OnRightPrimaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            rightWeapon.PrimaryBegin();
+    }
+    private void OnRightPrimaryRelease(InputAction.CallbackContext context)
+    {
+            rightWeapon.PrimaryRelease();
+    }
+    private void OnRightSecondaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            rightWeapon.SecondaryBegin();
+    }
+    private void OnRightSecondaryRelease(InputAction.CallbackContext context)
+    {
+            rightWeapon.SecondaryRelease();
+    }
+    private void OnLeftPrimaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            leftWeapon.PrimaryBegin();
+    }
+    private void OnLeftPrimaryRelease(InputAction.CallbackContext context)
+    {
+            leftWeapon.PrimaryRelease();
+    }
+    private void OnLeftSecondaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            leftWeapon.SecondaryBegin();
+    }
+    private void OnLeftSecondaryRelease(InputAction.CallbackContext context)
+    {
+            leftWeapon.SecondaryRelease();
+    }
+    private void OnRightEquipStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            isEquippingRight = true;
+    }
+    private void OnRightEquipRelease(InputAction.CallbackContext context)
+    {
+            isEquippingRight = false;
+    }
+    private void OnLeftEquipStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            isEquippingLeft = true;
+    }
+    private void OnLeftEquipRelease(InputAction.CallbackContext context)
+    {
+            isEquippingLeft = false;
+    }
 
     private void OnDrawGizmos()
     {

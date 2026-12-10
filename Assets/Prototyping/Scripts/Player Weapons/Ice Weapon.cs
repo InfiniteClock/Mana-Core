@@ -27,10 +27,40 @@ public class IceWeapon : Weapon
     private Projectile mountedProjectile;
     private bool isPressingUtility;
     private bool isHoldingUtility;
+
+    [Header("Animator")]
+    private string side;
+    private Animator weaponSide;
+    private Animator coreSide;
+    private Animator arms;
+
     public override void EquipWeapon(PlayerMovement p)
     {
         base.EquipWeapon(p);
-        weaponAnimators[(int)CharacterAnimators.Arms].SetBool("IsShadow", false);
+
+        side = isRightWeapon ? "R" : "L";
+
+        arms = weaponAnimators[(int)CharacterAnimators.Arms];
+        
+        if (isRightWeapon)
+        {
+            weaponSide = weaponAnimators[(int)CharacterAnimators.IceR];
+            coreSide = weaponAnimators[(int)CharacterAnimators.CoreR];
+        } else
+        {
+            weaponSide = weaponAnimators[(int)CharacterAnimators.IceL];
+            coreSide = weaponAnimators[(int)CharacterAnimators.CoreL];
+        }
+
+        arms.SetBool($"IsShadow.{side}",false);
+        arms.SetBool($"IsFire.{side}",false);
+
+        weaponSide.SetTrigger("Equip");
+        weaponSide.SetBool("IsIce", true);
+        coreSide.SetTrigger("IsIce");
+        arms.SetBool($"IsIce.{side}",true);
+        arms.SetBool($"WeaponDestroy.{side}", false);
+        arms.SetTrigger($"IW_Equip.{side}");    
 
         shootCD = 1f / fireRate;
         icePlatform = GetComponent<IcePlatform>();
@@ -62,6 +92,9 @@ public class IceWeapon : Weapon
                     StopCoroutine(rechargeRoutine);
                     rechargeRoutine = null;
                 }
+
+                weaponSide.SetTrigger("Shoot");
+                arms.SetTrigger($"IW_Shoot.{side}");
 
                 // Remove the parent of the projectile - we no longer need to carry it around
                 mountedProjectile.transform.SetParent(null);
@@ -222,5 +255,7 @@ public class IceWeapon : Weapon
     public override void SecondaryRelease()
     {
         SummonIcePlatform();
+        weaponSide.SetTrigger("Utility");
+        arms.SetTrigger($"IW_Utility.{side}");
     }
 }

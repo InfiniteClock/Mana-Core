@@ -30,7 +30,7 @@ public class CameraLook : MonoBehaviour
     }
     private void LateUpdate()
     {
-        if (PauseManager.Instance.gamePaused) return;
+        if (PauseManager.Instance.GamePaused) return;
 
         HandleRotation();
     }
