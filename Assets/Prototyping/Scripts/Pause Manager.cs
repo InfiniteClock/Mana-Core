@@ -10,20 +10,20 @@ public class PauseManager : MonoBehaviour
 
     [Header("Pausable Objects")]
     public CameraLook cameraLook;
-    public GameObject pauseMenu;
-    public GameObject continueScreen;
-    public Selectable firstSelectedOnDeath;
-    public Selectable firstSelectedOnPause;
-    
+    public MenuControl pauseMenu;
+    public MenuControl continueMenu;
     
 
     [field: SerializeField]
-    public bool gamePaused { get; private set; }
-    public bool playerDead { get; private set; }
+    public bool GamePaused { get; private set; }
+    public bool PlayerDead { get; private set; }
+    public MenuControl CurrentMenu { get; private set; }
+
     private InputAction pauseInput;
     private InputAction cancelInput;
+    private InputAction navigateInput;
     private EventSystem eventSystem;
-
+    
     private void Awake()
     {
         eventSystem = FindAnyObjectByType<EventSystem>();
@@ -34,43 +34,82 @@ public class PauseManager : MonoBehaviour
             Destroy(this);
         else 
             Instance = this;
+
+        PauseGame(false);
     }
 
     private void OnEnable()
     {
         cancelInput = InputSystem.actions.FindAction("Crouch");
         pauseInput = InputSystem.actions.FindAction("Pause Game");
+        navigateInput = InputSystem.actions.FindAction("Navigate");
         pauseInput.performed += OnPause;
         cancelInput.performed += OnCancel;
+        navigateInput.performed += OnNavigate;
     }
     private void OnDisable()
     {
         pauseInput.performed -= OnPause;
+        cancelInput.performed -= OnCancel;
+        navigateInput.performed -= OnNavigate;
     }
-
-    private void PauseGame()
+    public static void SetCurrentMenu(MenuControl menu)
     {
-        gamePaused = !gamePaused;
-        Time.timeScale = gamePaused ? 0.0f : 1.0f;
+        Instance.CurrentMenu = menu;
+    }
+    public static void SelectObject(Selectable obj)
+    {
+        Instance.eventSystem.SetSelectedGameObject(obj.gameObject);
+    }
+    private void PauseGame(bool setPause)
+    {
+        GamePaused = setPause;
+        Time.timeScale = setPause ? 0.0f : 1.0f;
 
-        pauseMenu.SetActive(gamePaused);
-        eventSystem.SetSelectedGameObject(gamePaused ? firstSelectedOnPause.gameObject : null);
+        pauseMenu.OpenCloseMenu(setPause);
 
-        cameraLook.PauseGame(gamePaused);
+        cameraLook.PauseGame(setPause);
+
+        Debug.Log("Pause State set to: " + GamePaused);
     }
     private void DeathPause(bool isDead)
     {
-        playerDead = isDead;
-        gamePaused = isDead;
-        continueScreen.SetActive(isDead);
-        eventSystem.SetSelectedGameObject(isDead ? firstSelectedOnDeath.gameObject : null);
+        PlayerDead = isDead;
+        GamePaused = isDead;
+        continueMenu.OpenCloseMenu(isDead);
         Time.timeScale = isDead ? 0f : 1f;
     }
-    public void OnPause(InputAction.CallbackContext context) => PauseGame();
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        // If not paused, pause the game
+        if (!GamePaused)
+            PauseGame(true);
+        // If we can't return to a previous menu, unpause the game
+        else if (CurrentMenu.parentMenu == null)
+            PauseGame(false);
+        // Otherwise, just close the current menu and return to the previous one
+        else
+            CurrentMenu.OpenCloseMenu(false);
+    }
     public void OnCancel(InputAction.CallbackContext context)
     {
-        if (gamePaused) PauseGame();
+        // If the game is paused and there is no prior menu, use the UI Cancel input to unpause
+        if (GamePaused && CurrentMenu.parentMenu == null)
+        {
+            PauseGame(false);
+        }
+        // Otherwise, if paused, return to prior menu
+        else if (GamePaused)
+        {
+            CurrentMenu.OpenCloseMenu(false);
+        }
     }
-    public void OnPause() => PauseGame();
+    public void OnNavigate(InputAction.CallbackContext context)
+    {
+        if (GamePaused)
+            if (eventSystem.currentSelectedGameObject == null)
+                SelectObject(CurrentMenu.firstSelectedOnOpen);
+    }
     public void OnDie(bool isDead) => DeathPause(isDead);
+    public static void OnResume() => Instance.PauseGame(false);
 }

@@ -672,18 +672,60 @@ public class PlayerWeapons : MonoBehaviour
         }
     }
 
-    private void OnRightPrimaryStart(InputAction.CallbackContext context) => rightWeapon.PrimaryBegin();
-    private void OnRightPrimaryRelease(InputAction.CallbackContext context) => rightWeapon.PrimaryRelease();
-    private void OnRightSecondaryStart(InputAction.CallbackContext context) => rightWeapon.SecondaryBegin();
-    private void OnRightSecondaryRelease(InputAction.CallbackContext context) => rightWeapon.SecondaryRelease();
-    private void OnLeftPrimaryStart(InputAction.CallbackContext context) => leftWeapon.PrimaryBegin();
-    private void OnLeftPrimaryRelease(InputAction.CallbackContext context) => leftWeapon.PrimaryRelease();
-    private void OnLeftSecondaryStart(InputAction.CallbackContext context) => leftWeapon.SecondaryBegin();
-    private void OnLeftSecondaryRelease(InputAction.CallbackContext context) => leftWeapon.SecondaryRelease();
-    private void OnRightEquipStart(InputAction.CallbackContext context) => isEquippingRight = true;
-    private void OnRightEquipRelease(InputAction.CallbackContext context) => isEquippingRight = false;
-    private void OnLeftEquipStart(InputAction.CallbackContext context) => isEquippingLeft = true;
-    private void OnLeftEquipRelease(InputAction.CallbackContext context) => isEquippingLeft = false;
+    private void OnRightPrimaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            rightWeapon.PrimaryBegin();
+    }
+    private void OnRightPrimaryRelease(InputAction.CallbackContext context)
+    {
+            rightWeapon.PrimaryRelease();
+    }
+    private void OnRightSecondaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            rightWeapon.SecondaryBegin();
+    }
+    private void OnRightSecondaryRelease(InputAction.CallbackContext context)
+    {
+            rightWeapon.SecondaryRelease();
+    }
+    private void OnLeftPrimaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            leftWeapon.PrimaryBegin();
+    }
+    private void OnLeftPrimaryRelease(InputAction.CallbackContext context)
+    {
+            leftWeapon.PrimaryRelease();
+    }
+    private void OnLeftSecondaryStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            leftWeapon.SecondaryBegin();
+    }
+    private void OnLeftSecondaryRelease(InputAction.CallbackContext context)
+    {
+            leftWeapon.SecondaryRelease();
+    }
+    private void OnRightEquipStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            isEquippingRight = true;
+    }
+    private void OnRightEquipRelease(InputAction.CallbackContext context)
+    {
+            isEquippingRight = false;
+    }
+    private void OnLeftEquipStart(InputAction.CallbackContext context)
+    {
+        if (!PauseManager.Instance.GamePaused)
+            isEquippingLeft = true;
+    }
+    private void OnLeftEquipRelease(InputAction.CallbackContext context)
+    {
+            isEquippingLeft = false;
+    }
 
     private void OnDrawGizmos()
     {

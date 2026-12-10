@@ -510,7 +510,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -637.5}
+  m_AnchoredPosition: {x: 559.69965, y: -637.5}
   m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1337624382903434552
@@ -614,7 +614,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -69.166664}
+  m_AnchoredPosition: {x: 559.69965, y: -69.166664}
   m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2053025077021753554
@@ -1490,10 +1490,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 232404845569014680}
+    m_SelectOnDown: {fileID: 5665225631797018760}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -1691,7 +1691,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -192.5}
+  m_AnchoredPosition: {x: 559.69965, y: -340.8333}
   m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9052045249418887111
@@ -2452,10 +2452,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 4953213474588180330}
+    m_SelectOnDown: {fileID: 232404845569014680}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -2489,7 +2489,19 @@ MonoBehaviour:
   m_Value: 0.75
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3456187623349715137}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: UpdateSFXVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2019482052062974658
 GameObject:
   m_ObjectHideFlags: 0
@@ -2979,7 +2991,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -489.16666}
+  m_AnchoredPosition: {x: 559.69965, y: -489.16666}
   m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3121407159444709695
@@ -3727,7 +3739,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 4338759200844895053}
   m_OnClick:
     m_PersistentCalls:
@@ -3994,9 +4006,9 @@ RectTransform:
   - {fileID: 3891328909202160458}
   m_Father: {fileID: 2752004720092545167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 359.69965, y: -147.5}
   m_SizeDelta: {x: 600, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7562954188011102732
@@ -4050,10 +4062,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 7671530612242165885}
+    m_SelectOnDown: {fileID: 3823908102085533625}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -4081,10 +4093,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8465757957679861493}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 943886008616407997}
+        m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
+        m_MethodName: OnResume
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4093,10 +4105,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 5407633270960764652}
-        m_TargetAssemblyTypeName: CameraLook, Assembly-CSharp
-        m_MethodName: ResumeGame
-        m_Mode: 1
+      - m_Target: {fileID: 7307737728098312218}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4116,6 +4128,7 @@ GameObject:
   - component: {fileID: 440496497613234805}
   - component: {fileID: 6012016945837349248}
   - component: {fileID: 5266683368221494787}
+  - component: {fileID: 4162834920253920075}
   m_Layer: 6
   m_Name: Continue Screen
   m_TagString: Untagged
@@ -4184,6 +4197,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4162834920253920075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3377030551154510942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869e3c79952e0734985606e5dd98174f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuControl
+  firstSelectedOnOpen: {fileID: 1229939552907657001}
+  closeMenuButton: {fileID: 0}
+  parentMenu: {fileID: 0}
+  isFrontAndActive: 0
 --- !u!1 &3459411441177243510
 GameObject:
   m_ObjectHideFlags: 0
@@ -4738,9 +4767,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8797836701766097418}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 2574334429635912381}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4959,7 +4988,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -785.8333}
+  m_AnchoredPosition: {x: 559.69965, y: -785.8333}
   m_SizeDelta: {x: 600, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5558019474399296948
@@ -5015,10 +5044,10 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 7488937359735387690}
-    m_SelectOnDown: {fileID: 4953213474588180330}
-    m_SelectOnLeft: {fileID: 6681488483842839606}
-    m_SelectOnRight: {fileID: 3703241408485899918}
+    m_SelectOnUp: {fileID: 6681488483842839606}
+    m_SelectOnDown: {fileID: 6178181459155393507}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.98292303, g: 0.8820755, b: 1, a: 1}
@@ -5044,9 +5073,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8797836701766097418}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 2574334429635912381}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6499,6 +6528,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4162834920253920075}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5315341961583266324
 GameObject:
   m_ObjectHideFlags: 0
@@ -6787,8 +6828,9 @@ GameObject:
   - component: {fileID: 3105101704328117645}
   - component: {fileID: 996951407582605053}
   - component: {fileID: 8972791075292076153}
+  - component: {fileID: 1839490577961847682}
   m_Layer: 6
-  m_Name: BackPanel Options
+  m_Name: Options Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6807,8 +6849,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5366867004311444050}
-  - {fileID: 8921662468033069231}
   - {fileID: 1139710911655350843}
+  - {fileID: 8921662468033069231}
   - {fileID: 8282483098638243838}
   - {fileID: 6774549090272763610}
   - {fileID: 5092892101024965290}
@@ -6883,6 +6925,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1839490577961847682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5401982005548396460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869e3c79952e0734985606e5dd98174f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuControl
+  firstSelectedOnOpen: {fileID: 5665225631797018760}
+  closeMenuButton: {fileID: 6178181459155393507}
+  parentMenu: {fileID: 7307737728098312218}
+  isFrontAndActive: 0
 --- !u!1 &5404635844449847690
 GameObject:
   m_ObjectHideFlags: 0
@@ -7522,6 +7580,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: PlayerHealth, Assembly-CSharp
         m_MethodName: Respawn
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4162834920253920075}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -9005,9 +9075,9 @@ RectTransform:
   - {fileID: 1705421523376467557}
   m_Father: {fileID: 2752004720092545167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 359.69965, y: -537.5}
   m_SizeDelta: {x: 600, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5885764115112277683
@@ -9063,10 +9133,10 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 7488937359735387690}
-    m_SelectOnDown: {fileID: 4953213474588180330}
-    m_SelectOnLeft: {fileID: 6681488483842839606}
-    m_SelectOnRight: {fileID: 3703241408485899918}
+    m_SelectOnUp: {fileID: 3823908102085533625}
+    m_SelectOnDown: {fileID: 7671530612242165885}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.98292303, g: 0.8820755, b: 1, a: 1}
@@ -14228,9 +14298,9 @@ RectTransform:
   - {fileID: 5083469803392525614}
   m_Father: {fileID: 2752004720092545167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 359.69965, y: -732.5}
   m_SizeDelta: {x: 600, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5593362327902276040
@@ -14286,10 +14356,10 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 7488937359735387690}
-    m_SelectOnDown: {fileID: 4953213474588180330}
-    m_SelectOnLeft: {fileID: 6681488483842839606}
-    m_SelectOnRight: {fileID: 3703241408485899918}
+    m_SelectOnUp: {fileID: 3388870623105168157}
+    m_SelectOnDown: {fileID: 7488937359735387690}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.98292303, g: 0.8820755, b: 1, a: 1}
@@ -14361,9 +14431,9 @@ RectTransform:
   - {fileID: 2378847412979837072}
   m_Father: {fileID: 2752004720092545167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 359.69965, y: -342.5}
   m_SizeDelta: {x: 600, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7334807331684798523
@@ -14417,10 +14487,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 7488937359735387690}
+    m_SelectOnDown: {fileID: 3388870623105168157}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -14448,9 +14518,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5401982005548396460}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 1839490577961847682}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14749,7 +14819,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1472783212316523540}
   m_OnClick:
     m_PersistentCalls:
@@ -14879,6 +14949,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1517834554463234351}
+  - {fileID: 8044921724448813356}
   - {fileID: 6761118188132746641}
   - {fileID: 3967552503506133421}
   - {fileID: 4445625442432628143}
@@ -15280,7 +15352,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 560, y: -340.8333}
+  m_AnchoredPosition: {x: 559.69965, y: -192.5}
   m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6663274436709270986
@@ -15724,10 +15796,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 5665225631797018760}
+    m_SelectOnDown: {fileID: 4953213474588180330}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -15755,9 +15827,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5401982005548396460}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 1839490577961847682}
+        m_TargetAssemblyTypeName: MenuControl, Assembly-CSharp
+        m_MethodName: OpenCloseMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -16070,7 +16142,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 5653646175587780748}
-    m_SelectOnDown: {fileID: 7488937359735387690}
+    m_SelectOnDown: {fileID: 6681488483842839606}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -16104,7 +16176,19 @@ MonoBehaviour:
   m_Value: 0.75
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3456187623349715137}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: UpdateMusicVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8310025897207742332
 GameObject:
   m_ObjectHideFlags: 0
@@ -16232,10 +16316,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 6178181459155393507}
+    m_SelectOnDown: {fileID: 5653646175587780748}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -16269,7 +16353,19 @@ MonoBehaviour:
   m_Value: 0.75
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3456187623349715137}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: UpdateMasterVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8465757957679861493
 GameObject:
   m_ObjectHideFlags: 0
@@ -16281,13 +16377,14 @@ GameObject:
   - component: {fileID: 8845200687696901257}
   - component: {fileID: 5407883445978874021}
   - component: {fileID: 8163081887673296806}
+  - component: {fileID: 7307737728098312218}
   m_Layer: 6
   m_Name: Pause Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8845200687696901257
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16350,6 +16447,22 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7307737728098312218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8465757957679861493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869e3c79952e0734985606e5dd98174f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuControl
+  firstSelectedOnOpen: {fileID: 3823908102085533625}
+  closeMenuButton: {fileID: 7488937359735387690}
+  parentMenu: {fileID: 0}
+  isFrontAndActive: 0
 --- !u!1 &8477305768470039292
 GameObject:
   m_ObjectHideFlags: 0
@@ -16498,7 +16611,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 860, y: -485}
+  m_AnchoredPosition: {x: 859.69965, y: -485}
   m_SizeDelta: {x: 1600, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3316716734179780724
@@ -16577,8 +16690,9 @@ GameObject:
   - component: {fileID: 2461120196234580035}
   - component: {fileID: 8571197166761583333}
   - component: {fileID: 2859262020329453334}
+  - component: {fileID: 2574334429635912381}
   m_Layer: 6
-  m_Name: BackPanel Controls
+  m_Name: Controls Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16669,6 +16783,22 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2574334429635912381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8797836701766097418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869e3c79952e0734985606e5dd98174f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuControl
+  firstSelectedOnOpen: {fileID: 2035361829690722994}
+  closeMenuButton: {fileID: 2035361829690722994}
+  parentMenu: {fileID: 1839490577961847682}
+  isFrontAndActive: 0
 --- !u!1 &8872934034142129490
 GameObject:
   m_ObjectHideFlags: 0
@@ -16706,7 +16836,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 860, y: -95}
+  m_AnchoredPosition: {x: 859.69965, y: -95}
   m_SizeDelta: {x: 1504.1309, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6084466072977851145
@@ -18525,6 +18655,192 @@ SkinnedMeshRenderer:
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7991442981529925217, guid: 1ff4394fade9a974785c5a3501a80bbf, type: 3}
   m_PrefabInstance: {fileID: 2290254809329114590}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2318791724769741719
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6101955150775061395}
+    m_Modifications:
+    - target: {fileID: 1141900675061943126, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: sfxVolume
+      value: 
+      objectReference: {fileID: 5653646175587780748}
+    - target: {fileID: 1141900675061943126, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: musicVolume
+      value: 
+      objectReference: {fileID: 232404845569014680}
+    - target: {fileID: 1141900675061943126, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: masterVolume
+      value: 
+      objectReference: {fileID: 4953213474588180330}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8286788769462637636, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+--- !u!114 &3456187623349715137 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1141900675061943126, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+  m_PrefabInstance: {fileID: 2318791724769741719}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6f7057d6b0fa6041a14efa85065cd7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &8044921724448813356 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
+  m_PrefabInstance: {fileID: 2318791724769741719}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3697480030549517238
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6101955150775061395}
+    m_Modifications:
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: deathMenu
+      value: 
+      objectReference: {fileID: 4162834920253920075}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: pauseMenu
+      value: 
+      objectReference: {fileID: 7307737728098312218}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: cameraLook
+      value: 
+      objectReference: {fileID: 5407633270960764652}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: continueMenu
+      value: 
+      objectReference: {fileID: 4162834920253920075}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: continueScreen
+      value: 
+      objectReference: {fileID: 3377030551154510942}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: firstSelectedOnDeath
+      value: 
+      objectReference: {fileID: 1229939552907657001}
+    - target: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: firstSelectedOnPause
+      value: 
+      objectReference: {fileID: 3823908102085533625}
+    - target: {fileID: 7845169140710253484, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+      propertyPath: m_Name
+      value: Input Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+--- !u!114 &943886008616407997 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4488203361552429067, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+  m_PrefabInstance: {fileID: 3697480030549517238}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18560f890e0d1ff4caac1e0a1eaa861e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseManager
+--- !u!4 &1517834554463234351 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2756334927029537433, guid: 7080ae216e7f40b4e8e1ebfc48744acf, type: 3}
+  m_PrefabInstance: {fileID: 3697480030549517238}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5280092880005154364
 PrefabInstance:
