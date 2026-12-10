@@ -112,7 +112,7 @@ NavMeshProjectSettings:
     agentRadius: 1.5
     agentHeight: 5
     agentSlope: 60
-    agentClimb: 4
+    agentClimb: 3
     ledgeDropHeight: 30
     maxJumpAcrossDistance: 30
     minRegionArea: 2

@@ -114,12 +114,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3434378583936312127}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.17364816, y: -0, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: -0.671011, z: 0.46984482}
-  m_LocalScale: {x: 0.4, y: 0.20000008, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6749799542734857563}
+  m_Father: {fileID: 2715771126865584119}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4060561806595140004
 GameObject:
@@ -153,7 +153,6 @@ Transform:
   - {fileID: 4254837682922333843}
   - {fileID: 4834846849167055956}
   - {fileID: 1388952951491982213}
-  - {fileID: 2726316758399847502}
   - {fileID: 890773109435850092}
   m_Father: {fileID: 802852731467527302}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -280,6 +279,7 @@ Transform:
   m_Children:
   - {fileID: 1498141593081924617}
   - {fileID: 3670951662039097855}
+  - {fileID: 2726316758399847502}
   m_Father: {fileID: 890773109435850092}
   m_LocalEulerAnglesHint: {x: 20, y: 0, z: 0}
 --- !u!33 &7537424275686810349
@@ -385,8 +385,8 @@ Light:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 50
   m_Range: 30
-  m_SpotAngle: 25
-  m_InnerSpotAngle: 25
+  m_SpotAngle: 35
+  m_InnerSpotAngle: 35
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 1
@@ -600,18 +600,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4a648d8859392144bc1ff06874049e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyerEnemy
-  lookWithX: 1
-  lookWithY: 0
-  lookWithZ: 1
   modelParts: {fileID: 6749799542734857563}
   manaCorePrefab: {fileID: 6195750443292183592, guid: dae9755b75a316446aed82a5fed49122, type: 3}
   willDropCore: 1
   deathDelay: 1
-  modelHeight: 1
-  maxHeight: 19
-  minHeight: 4
+  climbSpeed: 10
+  maxHeight: 20
+  minHeight: 3
   rollTime: 0.5
-  rollResistance: 0.5
+  airTurnSpeed: 180
 --- !u!114 &7654848443666532219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -647,19 +644,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetDetector
   target: {fileID: 0}
   eyePoint: {fileID: 2715771126865584119}
-  headTurnSpeed: 360
+  headTurnSpeed: 720
   maxDetectRange: 40
   minDetectRange: 3.5
-  detectAngle: 25
+  detectAngle: 60
   detectionBlockingLayers:
     serializedVersion: 2
     m_Bits: 1024
-  searchTurnSpeed: 0
-  timeToDetect: 3
+  searchStareDelay: 1
+  searchTurnSpeed: 45
+  timeToDetect: 1
   timeToLoseDetection: 5
-  searchSwivelRadius: 80
-  detectionMultiplier: 60
-  postDetectionAngle: 50
+  searchSwivelRadius: 90
+  detectionMultiplier: 1.5
+  postDetectionAngle: 90
   enemyLayermask:
     serializedVersion: 2
     m_Bits: 32768
@@ -681,7 +679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyerWeapon
   projectileSpawnPoint: {fileID: 2726316758399847502}
-  projectile: {fileID: 5462679850225452715, guid: d83cbc7344648884aa0c7c7a6dcc3f0a, type: 3}
+  projectile: {fileID: 7930782499964670024, guid: 19a56f8da4374614887483876fcdbb03, type: 3}
   coreType: 1
   fireRate: 5
   target: {x: 0, y: 0, z: 0}
@@ -700,7 +698,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: -334000983
   m_Radius: 1.5
-  m_Speed: 10
+  m_Speed: 15
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 2160
@@ -731,21 +729,48 @@ MonoBehaviour:
   - rid: 6388994169362711009
   - rid: 6388994169362711011
   - rid: 6388994171321975782
-  - rid: 3843865359962080025
+  - rid: 3843865362088068064
+  - rid: 3843865362088068065
+  - rid: 3843865362088068066
+  - rid: 3843865385465021051
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 3843865359962080025
-      type: {class: 'BlackboardVariable`1[[FlyerPrimaryState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+    - rid: 3843865362088068064
+      type: {class: 'BlackboardVariable`1[[FlyerEnemy, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 8537886260720882969
-          m_Value1: 1475987957920245824
+          m_Value0: 7076794743386364564
+          m_Value1: 8632248171486174515
+        Name: FlyerSelf
+        m_Value: {fileID: 4063788341614900023}
+    - rid: 3843865362088068065
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 13334126572574718108
+          m_Value1: 9043011056790695872
+        Name: EvadeCooldown
+        m_Value: 10
+    - rid: 3843865362088068066
+      type: {class: 'BlackboardVariable`1[[FodderPrimaryState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5970792560376944249
+          m_Value1: 11726372248773606330
         Name: DefaultState
         m_Value: 2
+    - rid: 3843865385465021051
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1405282728669730254
+          m_Value1: 12532962500851565116
+        Name: BaseHeight
+        m_Value: 5
     - rid: 6388994169362711007
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:

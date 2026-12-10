@@ -22,9 +22,10 @@ public class TargetDetector : MonoBehaviour
     private float loseTimer;
     private PlayerMovement targetPlayer;
     private Coroutine searchRoutine;
-
+    private GameObject detectedTarget;
 
     [Header("Searching")]
+    public float searchStareDelay;
     public float searchTurnSpeed;
     public float timeToDetect;
     public float timeToLoseDetection;
@@ -70,13 +71,17 @@ public class TargetDetector : MonoBehaviour
 
         loseTimer = timeToLoseDetection;
     }
+    private void FixedUpdate()
+    {
+        detectedTarget = UpdateDetectTarget();
+    }
     public void SetTarget(GameObject newTarget)
     {
         target = newTarget;
         newTarget.TryGetComponent(out targetPlayer);
     }
 
-    public GameObject UpdateDetectTarget()
+    private GameObject UpdateDetectTarget()
     {
         // Cannot detect player if confused or player is cloaked
         if (CheckConfusion()) return null;
@@ -97,6 +102,10 @@ public class TargetDetector : MonoBehaviour
         // Lastly, cannot detect target through terrain
         return Physics.Raycast(eyePoint.position, vectToTarget.normalized, distToTarget, detectionBlockingLayers) ? null : target;
 
+    }
+    public GameObject GetDetectTarget()
+    {
+        return detectedTarget;
     }
     public Vector3 UpdateSecondHandDetection()
     {
@@ -151,6 +160,24 @@ public class TargetDetector : MonoBehaviour
     /// <returns>True if spotted the target or losing the target. False if lost or spotting the target.</returns>
     public bool UpdateDetectTargetTimers(bool detectsTarget)
     {
+        // Cannot detect player if confused or player is cloaked
+        if (CheckConfusion())
+        {
+            spotTimer = 0f;
+            loseTimer = timeToLoseDetection;
+            spotLight.color = Color.purple;
+            detectsTarget = false;
+        }
+
+        if (targetPlayer != null)
+            if (targetPlayer.isCloaked)
+            {
+                spotTimer = 0f;
+                loseTimer = timeToLoseDetection;
+                spotLight.color = Color.mediumPurple;
+                detectsTarget = false;
+            }
+
         // There is currently a line of sight to the target
         if (detectsTarget)
         {
@@ -160,6 +187,7 @@ public class TargetDetector : MonoBehaviour
             // Is spotting target
             if (spotTimer < timeToDetect)
             {
+                spotLight.color = Color.orange;
                 spotTimer += Time.deltaTime;
                 spottedTarget = false;
                 return false;
@@ -167,6 +195,8 @@ public class TargetDetector : MonoBehaviour
             // Has spotted target
             else
             {
+                spotLight.color = Color.red;
+
                 // We have spotted them, so reset the loseTimer
                 loseTimer = 0f;
                 
@@ -194,6 +224,7 @@ public class TargetDetector : MonoBehaviour
             // Is losing target
             if (loseTimer < timeToLoseDetection)
             {
+                spotLight.color = Color.orchid;
                 loseTimer += Time.deltaTime;
 
                 // Try to follow them with head
@@ -204,10 +235,11 @@ public class TargetDetector : MonoBehaviour
             // Has lost target
             else
             {
+                spotLight.color = Color.white;
                 // We have lost them, so reset the spotTimer
                 spotTimer = 0f;
                 spottedTarget = false;
-                eyePoint.transform.localEulerAngles = defaultRotation;
+                //eyePoint.transform.localEulerAngles = defaultRotation;
                 return false;
             }
         }
@@ -241,33 +273,38 @@ public class TargetDetector : MonoBehaviour
 
         while (isSearching && timer < searchTime)
         {
-            // Rotates in the current direction by set speed
-            if (currentRotation < searchSwivelRadius)
+            // Spend the first section of the search staring where the target used to be
+            if (timer < searchStareDelay)
             {
-                currentRotation += searchTurnSpeed * Time.deltaTime;
+                //SmoothLookAt(targetLastKnownPos);
             }
-            // If the search swivel is a full circle or more, then no need to flip direction. Just reset the rotation
-            else if (searchSwivelRadius >= 360f)
-            {
-                currentRotation = 0f;
-            }
-            // Otherwise flip the direction so it can continue the other way
             else
             {
-                // Flips the direction
-                direction *= -1;
-                // Sets the rotation to negative max swivel before turning the other direction
-                currentRotation *= -1f;
+                // Rotates in the current direction by set speed
+                if (currentRotation < searchSwivelRadius)
+                {
+                    currentRotation += searchTurnSpeed * Time.deltaTime;
+                }
+                // If the search swivel is a full circle or more, then no need to flip direction. Just reset the rotation
+                else if (searchSwivelRadius >= 360f)
+                {
+                    currentRotation = 0f;
+                }
+                // Otherwise flip the direction so it can continue the other way
+                else
+                {
+                    // Flips the direction
+                    direction *= -1;
+                    // Sets the rotation to negative max swivel before turning the other direction
+                    currentRotation *= -1f;
+                }
+
+                eyePoint.localEulerAngles = new Vector3(0f, currentRotation * direction, 0f);
             }
 
-
-
-            eyePoint.localEulerAngles = new Vector3(0f, currentRotation * direction, 0f);
             timer += Time.deltaTime;
             yield return null;
         }
-
-        eyePoint.localEulerAngles = Vector3.zero;
 
         // Haven't located them, so return to base detection ranges
         sightRange = maxDetectRange;
@@ -281,9 +318,12 @@ public class TargetDetector : MonoBehaviour
         isSearching = false;
         if (searchRoutine != null)
         {
+            eyePoint.localEulerAngles = defaultRotation;
             StopCoroutine(searchRoutine);
             searchRoutine = null;
         }
+        else
+            SmoothLookAt(target.transform.position);
     }
     public void SetConfused()
     {
@@ -308,21 +348,48 @@ public class TargetDetector : MonoBehaviour
     }
     private void OnDrawGizmos()
     {
-        // Draws max radius of detection
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(eyePoint.position, sightRange);
+        if (Application.isPlaying)
+        {
+            // Draws max radius of detection
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(eyePoint.position, sightRange);
 
-        // Draws minimum area of detection
-        if (spottedTarget)
-            Gizmos.color = Color.tomato;
+            // Draws minimum area of detection
+            if (spottedTarget)
+                Gizmos.color = Color.tomato;
+            else
+                Gizmos.color = Color.wheat;
+            Gizmos.DrawWireSphere(eyePoint.position, smellRange);
+
+            // Draws angle between min and max radius of detection
+            Vector3 rightSideLine = Quaternion.Euler(0f, currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
+            Vector3 leftSideLine = Quaternion.Euler(0f, -currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
+            Gizmos.DrawLine(eyePoint.position + rightSideLine * smellRange, eyePoint.position + rightSideLine * sightRange);
+            Gizmos.DrawLine(eyePoint.position + leftSideLine * smellRange, eyePoint.position + leftSideLine * sightRange);
+        }
         else
-            Gizmos.color = Color.wheat;
-        Gizmos.DrawWireSphere(eyePoint.position, smellRange);
+        {
+            // Draws max radius of detection
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(eyePoint.position, maxDetectRange);
 
-        // Draws angle between min and max radius of detection
-        Vector3 rightSideLine = Quaternion.Euler(0f, currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
-        Vector3 leftSideLine = Quaternion.Euler(0f, -currentDetectAngle / 2f, 0f) * eyePoint.transform.forward;
-        Gizmos.DrawLine(eyePoint.position + rightSideLine * smellRange, eyePoint.position + rightSideLine * sightRange);
-        Gizmos.DrawLine(eyePoint.position + leftSideLine * smellRange, eyePoint.position + leftSideLine * sightRange);
+            // Draws minimum area of detection
+            if (spottedTarget)
+                Gizmos.color = Color.tomato;
+            else
+                Gizmos.color = Color.wheat;
+            Gizmos.DrawWireSphere(eyePoint.position, minDetectRange);
+
+            // Draws angle between min and max radius of detection
+            Vector3 rightSideLine = Quaternion.Euler(0f, detectAngle / 2f, 0f) * eyePoint.transform.forward;
+            Vector3 leftSideLine = Quaternion.Euler(0f, -detectAngle / 2f, 0f) * eyePoint.transform.forward;
+            Vector3 topSideLine = Quaternion.Euler(detectAngle / 2f, 0f, 0f) * eyePoint.transform.forward;
+            Vector3 botSideLine = Quaternion.Euler(-detectAngle / 2f, 0f, 0f) * eyePoint.transform.forward;
+
+            Gizmos.DrawLine(eyePoint.position + rightSideLine * minDetectRange, eyePoint.position + rightSideLine * maxDetectRange);
+            Gizmos.DrawLine(eyePoint.position + leftSideLine * minDetectRange, eyePoint.position + leftSideLine * maxDetectRange);
+            Gizmos.DrawLine(eyePoint.position + topSideLine * minDetectRange, eyePoint.position + topSideLine * maxDetectRange);
+            Gizmos.DrawLine(eyePoint.position + botSideLine * minDetectRange, eyePoint.position + botSideLine * maxDetectRange);
+        }
     }
 }

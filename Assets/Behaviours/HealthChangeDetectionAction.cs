@@ -21,7 +21,6 @@ public partial class HealthChangeDetectionAction : Action
             // If not already looking at the damage source, make it the point of interest
             if (PrimaryState.Value != FodderPrimaryState.Alert)
             {
-                Debug.Log("Detected taking damage!");
                 PrimaryState.Value = FodderPrimaryState.Searching;
                 TargetLastPosition.Value = Health.Value.hurtDirection;
             }

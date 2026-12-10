@@ -27,7 +27,7 @@ public partial class FlyerRepositionAction : Action
 
         Vector2 randomDir = UnityEngine.Random.insideUnitCircle.normalized * Distance.Value;
         EvadeDestination.Value = Self.Value.transform.position + Self.Value.transform.right * randomDir.x;
-        FlyerEnemy.Value.ChangeHeight(randomDir.y);
+        FlyerEnemy.Value.ChangeHeight(meshAgent.height + randomDir.y);
 
         return Status.Success;
     }

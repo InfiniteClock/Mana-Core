@@ -24,7 +24,7 @@ public partial class SetHeightAction : Action
     {
         if (FlyerEnemy == null) return Status.Failure;
 
-        FlyerEnemy.Value.ChangeHeight(Height.Value - meshAgent.baseOffset);
+        FlyerEnemy.Value.ChangeHeight(Height.Value);
         return Status.Success;
     }
 

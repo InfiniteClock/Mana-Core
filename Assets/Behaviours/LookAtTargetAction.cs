@@ -14,10 +14,10 @@ public partial class LookAtTargetAction : Action
 
     protected override Status OnUpdate()
     {
-        if (SeeTarget.Value)
-            Enemy.Value.LookAtTarget(CurrentTarget.Value.transform);
-        else
-            Enemy.Value.LookAtTarget(null);
+        //if (SeeTarget.Value)
+        //    Enemy.Value.LookAtTarget(CurrentTarget.Value.transform);
+        //else
+        //    Enemy.Value.LookAtTarget(null);
 
         return Status.Success;
     }

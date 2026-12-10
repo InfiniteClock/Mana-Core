@@ -16,7 +16,7 @@ public partial class TargetDetectionAction : Action
 
     protected override Status OnUpdate()
     {
-        GameObject target = TargetDetector.Value.UpdateDetectTarget();
+        GameObject target = TargetDetector.Value.GetDetectTarget();
         TargetDetected.Value = TargetDetector.Value.UpdateDetectTargetTimers(target != null);
 
         if (target != null)
