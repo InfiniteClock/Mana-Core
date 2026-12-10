@@ -7,9 +7,6 @@ public class Enemy : MonoBehaviour
 {
     public Health health { get; protected set; }
     protected TargetDetector targetDetector;
-    public bool lookWithX = true;
-    public bool lookWithY = true;
-    public bool lookWithZ = true;
     public Transform modelParts;
     protected Rigidbody rb;
 
@@ -64,26 +61,5 @@ public class Enemy : MonoBehaviour
     private void OnDeath()
     {
         Destroy(gameObject);
-    }
-    public void LookAtTarget(Transform targ)
-    {
-        // If we can't rotate in any direction, do not continue
-        if (!lookWithX && !lookWithY && !lookWithZ) return;
-
-        // Resets to match the agent direction
-        if (targ == null) modelParts.localEulerAngles = new Vector3();
-
-        else
-        {
-            // Get the intended forward direction, and remove the axises that aren't allowed to move. Then normalize.
-            Vector3 lookDirection = (targ.position - transform.position);
-            if (!lookWithX) lookDirection.x = 0f;
-            if (!lookWithY) lookDirection.y = 0f;
-            if (!lookWithZ) lookDirection.z = 0f;
-            lookDirection.Normalize();
-
-            // Set the rotation of the moveable parts, without touching the rest of the enemy
-            modelParts.rotation = Quaternion.LookRotation(lookDirection);
-        }
     }
 }

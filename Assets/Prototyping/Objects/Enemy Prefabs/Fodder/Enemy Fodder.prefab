@@ -998,9 +998,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea4f335e50e8c71478216c846825682a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FodderEnemy
-  lookWithX: 0
-  lookWithY: 0
-  lookWithZ: 0
   modelParts: {fileID: 858654745097603484}
   manaCorePrefab: {fileID: 6195750443292183592, guid: ab2aecdab977b9746b2715d8ad0f0cbf, type: 3}
   willDropCore: 1
@@ -1053,6 +1050,7 @@ MonoBehaviour:
   detectionBlockingLayers:
     serializedVersion: 2
     m_Bits: 1024
+  searchStareDelay: 3
   searchTurnSpeed: 90
   timeToDetect: 1
   timeToLoseDetection: 3
@@ -1089,7 +1087,7 @@ MonoBehaviour:
   maxBloom: 3
   bloomDecayPerSec: 3
   distributionType: 2
-  shootStraightAhead: 1
+  shootStraightAhead: 0
   burstDelay: 0.2
 --- !u!114 &7974948407370498354
 MonoBehaviour:

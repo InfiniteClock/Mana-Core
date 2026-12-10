@@ -8,9 +8,10 @@ public class Health : MonoBehaviour
     public float maxHealth;
     public float corpseDuration;
 
+    public float timeSinceDamage { get; private set; }
     public bool isDead { get; private set; }
     public float currentHealth { get; private set; }
-    public Vector3 hurtDirection { get; private set; } 
+    public Vector3 hurtDirection { get; private set; }
 
     private float corpseTimer = 0f;
 
@@ -40,6 +41,10 @@ public class Health : MonoBehaviour
 
         // Sets health to max by default
         currentHealth = maxHealth;
+    }
+    private void Update()
+    {
+        if (currentHealth < maxHealth) timeSinceDamage += Time.deltaTime;
     }
     public void SetBaseMat(Material newMat, int index = 0)
     {
@@ -81,6 +86,7 @@ public class Health : MonoBehaviour
         // Only plays damage feedback if the enemy is still alive
         if (currentHealth > 0)
         {
+            timeSinceDamage = 0f;
             hurtDirection = origin;
             //Debug.Log("Hurt from: " + hurtDirection.ToString());
             flashRoutine ??= StartCoroutine(DamageFeedback(flashDuration));

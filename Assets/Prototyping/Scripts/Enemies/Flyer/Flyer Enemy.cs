@@ -6,11 +6,12 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class FlyerEnemy : Enemy
 {
-    public float modelHeight;
+    [Header("Flyer")]
+    public float climbSpeed;
     public float maxHeight;
     public float minHeight;
     public float rollTime;
-    public float rollResistance;
+    public float airTurnSpeed;
 
     private float agentRadius;
     private Coroutine rollRoutine;
@@ -27,24 +28,34 @@ public class FlyerEnemy : Enemy
         agentRadius = meshAgent.radius;
         meshAgent.updateRotation = false;
     }
+    protected override void Update()
+    {
+        base.Update();
+        GameObject targ = targetDetector.GetDetectTarget();
+
+        if (targ != null)
+        {
+            Vector3 direction = (targ.transform.position - transform.position).normalized;
+            direction.y = 0f;
+            Quaternion lookDir = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookDir, airTurnSpeed * Time.deltaTime);
+        }
+    }
     public void ChangeHeight(float newHeight)
     {
+        Debug.Log("Attempting height change to: " + newHeight);
+        
+        // Check that there is nothing in the way going up. Don't need to check down because of minimum height restrictions
+        if (newHeight > meshAgent.height)
+        {
+            // If there is something in the way, restrict the new height to reach that object but not surpass it
+            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (newHeight - agentRadius - meshAgent.height), agentRadius, Vector3.up, out RaycastHit hit))
+                if (hit.distance + meshAgent.height - 1 < newHeight)
+                    newHeight = meshAgent.height + hit.distance - 1;
+        }
+
         // Clamp the new height to keep flyer within height restrictions
         newHeight = Mathf.Clamp(newHeight, minHeight, maxHeight);
-
-        // Check that there is nothing in the way
-        // If going up...
-        if (newHeight > meshAgent.baseOffset)
-        {
-            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (newHeight + agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
-                newHeight = hit.distance - modelHeight;
-        }
-        // If going down...
-        else if (newHeight < meshAgent.baseOffset)
-        {
-            if (Physics.CapsuleCast(transform.position, transform.position + Vector3.up * (newHeight - agentRadius), agentRadius, Vector3.up, out RaycastHit hit))
-                newHeight = -hit.distance + modelHeight;
-        }
 
         if (heightCheckRoutine != null)
         {
@@ -56,19 +67,22 @@ public class FlyerEnemy : Enemy
     }
     private IEnumerator AdjustHeight(float newHeight)
     {
-        float speed = meshAgent.speed;
-        float startHeight = meshAgent.baseOffset;
+        Debug.Log("Changing height to: " + newHeight);
+        float startHeight = meshAgent.height;
         float timer = 0f;
-        float timeToHeight = newHeight / speed;
+        float timeToHeight = newHeight / climbSpeed;
         
         while (timer < timeToHeight)
         {
-            meshAgent.baseOffset = Mathf.Lerp(startHeight, startHeight + newHeight, timer / timeToHeight);
+            float currentHeight = Mathf.Lerp(startHeight, newHeight, timer / timeToHeight);
+            meshAgent.baseOffset = currentHeight - 1f;
+            meshAgent.height = currentHeight;
 
             timer += Time.deltaTime;
             yield return null;
         }
-        meshAgent.baseOffset = newHeight;
+        meshAgent.baseOffset = newHeight - 1f;
+        meshAgent.height = newHeight;
 
         heightCheckRoutine = null;
     }
@@ -76,18 +90,13 @@ public class FlyerEnemy : Enemy
     /// Triggers a coroutine that rolls the selected transform along its local z axis
     /// </summary>
     /// <param name="isClockwise">Whether to rotate clockwise or counter clockwise</param>
-    public void BarrelRoll(int direction, float force)
+    public void BarrelRoll(int direction)
     {
-        rollRoutine ??= StartCoroutine(Roll(rollTime, direction, force));
+        rollRoutine ??= StartCoroutine(Roll(rollTime, direction));
     }
-    private IEnumerator Roll(float rollTime, int direction, float force)
+    private IEnumerator Roll(float rollTime, int direction)
     {
         float timer = 0f;
-        rb.linearDamping = rollResistance;
-
-        // Disable the navmesh agent, then apply force.
-        meshAgent.enabled = false;
-        rb.AddForce(Vector3.right * direction * force, ForceMode.Impulse);
         
         while (timer < rollTime)
         {
@@ -97,12 +106,7 @@ public class FlyerEnemy : Enemy
             yield return null;
         }
         modelParts.rotation = Quaternion.Euler(modelParts.eulerAngles.x, modelParts.eulerAngles.y, 0f);
-        rb.linearDamping = 0f;
         
-        // Reset the velocity, then reenable the navmesh agent
-        rb.linearVelocity = new Vector3();
-        meshAgent.enabled = true;
-
         rollRoutine = null;
     }
 }
