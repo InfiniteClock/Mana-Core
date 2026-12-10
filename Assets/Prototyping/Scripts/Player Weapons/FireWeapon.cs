@@ -37,6 +37,8 @@ public class FireWeapon : Weapon
             coreSide = weaponAnimators[(int)CharacterAnimators.CoreL];
         }
 
+        arms.SetBool($"IsShadow.{side}",false);
+
         weaponSide.SetTrigger("Equip");
         weaponSide.SetBool("IsFire", true);
         coreSide.SetTrigger("IsFire");
