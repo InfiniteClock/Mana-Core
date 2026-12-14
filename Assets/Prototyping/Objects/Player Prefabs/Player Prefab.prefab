@@ -17749,10 +17749,10 @@ MonoBehaviour:
   currentHealth: 20
   iFramesDuration: 0
   minCoreHealing: 0
-  healDelay: 0.35
+  healDelay: 0.5
   respawnHealth: 15
   checkpointFountain: {fileID: 0}
-  defaultRespawnPoint: {fileID: 0}
+  defaultRespawnPoint: {fileID: 6101955150775061395}
   rightHealthBar: {fileID: 5779416261202102962}
   leftHealthBar: {fileID: 104249856670600730}
   damageMarkerParent: {fileID: 8159551968650519274}

@@ -50424,17 +50424,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9088684978489071392, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
-      propertyPath: healDelay
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9088684978489071392, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
       propertyPath: maxCoreHealing
       value: 10
       objectReference: {fileID: 0}
-    - target: {fileID: 9088684978489071392, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
-      propertyPath: defaultRespawnPoint
-      value: 
-      objectReference: {fileID: 1540428381}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7217757056130210546, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
@@ -86104,11 +86096,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1540301325}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1540428381 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6101955150775061395, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
-  m_PrefabInstance: {fileID: 726566740}
   m_PrefabAsset: {fileID: 0}
 --- !u!43 &1544308107
 Mesh:
