@@ -683,13 +683,17 @@ public class PlayerWeapons : MonoBehaviour
     }
     public void ClearWeapons()
     {
-        // Remove the reticles
-        Destroy(leftWeapon.reticle.gameObject);
-        Destroy(rightWeapon.reticle.gameObject);
-
-        // Remove the weapons
-        Destroy(leftWeapon.gameObject);
-        Destroy(rightWeapon.gameObject);
+        // Remove the reticles and weapons
+        if (leftWeapon.coreType != CoreTypes.Empty)
+        {
+            Destroy(leftWeapon.reticle.gameObject);
+            Destroy(leftWeapon.gameObject);
+        }
+        if (rightWeapon.coreType != CoreTypes.Empty)
+        {
+            Destroy(rightWeapon.reticle.gameObject);
+            Destroy(rightWeapon.gameObject);
+        }
 
         // Clear the utility pips
         for (int i = 0; i < leftUtilityPips.Count; i++)

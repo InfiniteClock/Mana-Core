@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
@@ -17,14 +18,9 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Death / Respawning")]
     public float respawnHealth;
-    public Fountain checkpointFountain;
     public Transform defaultRespawnPoint;
 
     public bool isDead { get; private set; }
-
-    private Transform respawnPoint;
-    private Coroutine deathRoutine;
-    private Coroutine respawnRoutine;
 
     [Header("Feedback")]
     public Slider rightHealthBar;
@@ -42,9 +38,20 @@ public class PlayerHealth : MonoBehaviour
     {
         playerCam = Camera.main.GetComponent<CameraLook>();
         weapons = GetComponent<PlayerWeapons>();
-        SetRespawnPoint(defaultRespawnPoint);
-        // Originally spawns at its set transform position in world
-        Spawn(transform);
+
+        if (RespawnData.isRespawning)
+        {
+            playerCam.SetActiveCam(true);
+            Spawn(RespawnData.currentSpawnPoint, RespawnData.currentSpawnRotation);
+            RespawnData.isRespawning = false;
+        }
+        else
+        {
+            SetRespawnPoint(defaultRespawnPoint);
+            // Originally spawns at its set transform position in world
+            Spawn(transform.position, transform.localEulerAngles);
+        }
+
     }
     private void Update()
     {
@@ -132,11 +139,6 @@ public class PlayerHealth : MonoBehaviour
         playerCam.SetActiveCam(false);
         PauseManager.Instance.OnDie(true);
     }
-    public void SetCheckpoint(Fountain newFountain)
-    {
-        checkpointFountain = newFountain;
-        SetRespawnPoint(newFountain.respawnPoint);
-    }
     public void SetDefaultSpawnPoint(Transform point)
     {
         if (point != null)
@@ -144,15 +146,15 @@ public class PlayerHealth : MonoBehaviour
     }
     public void SetRespawnPoint(Transform point)
     {
-        respawnPoint = point;
+        RespawnData.currentSpawnPoint = point.position;
+        RespawnData.currentSpawnRotation = point.eulerAngles;
     }
     public void Respawn()
     {
-        Spawn(respawnPoint);
-        playerCam.SetActiveCam(true);
-        PauseManager.Instance.OnDie(false);
+        RespawnData.isRespawning = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-    private void Spawn(Transform spawnpoint)
+    private void Spawn(Vector3 spawnpoint, Vector3 rotation = new Vector3())
     {
         rightHealthBar.maxValue = maxHealth;
         leftHealthBar.maxValue = maxHealth;
@@ -162,15 +164,9 @@ public class PlayerHealth : MonoBehaviour
         rightHealthBar.value = currentHealth;
         leftHealthBar.value = currentHealth;
 
-        // Respawn at the set spawnpoint, or the default spawnpoint if no set spawnpoint. Set the camera orientation to match spawnpoint's
-        if (spawnpoint == null)
-        {
-            spawnpoint = defaultRespawnPoint;
-            playerCam.SetRotation(spawnpoint.localEulerAngles);
-        }
-        transform.position = spawnpoint.position;
-
-        weapons.ClearWeapons();
+        // Respawn at the set spawnpoint. Set the camera orientation
+        transform.position = spawnpoint;
+        playerCam.SetRotation(rotation);
 
         // Unkills the player
         isDead = false;
