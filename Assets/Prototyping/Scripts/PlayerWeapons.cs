@@ -413,7 +413,7 @@ public class PlayerWeapons : MonoBehaviour
             consumeLeftTimer = 0f;
         }
     }
-    public void EquipToHand(Weapon weapon, bool toRightHand)
+    private void EquipToHand(Weapon weapon, bool toRightHand)
     {
         weapon.InitiateReticle(reticleParent, toRightHand);
 
@@ -681,7 +681,39 @@ public class PlayerWeapons : MonoBehaviour
             pickupText.text = "Hold 'E' or 'Q' to pickup " + nearestCore.element.ToString() + " weapon.";
         }
     }
+    public void ClearWeapons()
+    {
+        // Remove the reticles
+        Destroy(leftWeapon.reticle.gameObject);
+        Destroy(rightWeapon.reticle.gameObject);
 
+        // Remove the weapons
+        Destroy(leftWeapon.gameObject);
+        Destroy(rightWeapon.gameObject);
+
+        // Clear the utility pips
+        for (int i = 0; i < leftUtilityPips.Count; i++)
+        {
+            Destroy(leftUtilityPips[i]);
+        }
+        leftUtilityPips.Clear();
+
+        for (int i = 0; i < rightUtilityPips.Count; i++)
+        {
+            Destroy(rightUtilityPips[i]);
+        }
+        rightUtilityPips.Clear();
+
+        // Equips the empty hand in their place
+        EquipNewWeapon(emptyHandPrefab, false);
+        EquipNewWeapon(emptyHandPrefab, true);
+
+        // Clear the animator objects 
+        weaponAnimators[(int)CharacterAnimators.WisperL].SetTrigger("Consumed");
+        weaponAnimators[(int)CharacterAnimators.IceL].SetTrigger("Consumed");
+        weaponAnimators[(int)CharacterAnimators.WisperR].SetTrigger("Consumed");
+        weaponAnimators[(int)CharacterAnimators.IceR].SetTrigger("Consumed");
+    }
     private void OnRightPrimaryStart(InputAction.CallbackContext context)
     {
         if (!PauseManager.Instance.GamePaused)

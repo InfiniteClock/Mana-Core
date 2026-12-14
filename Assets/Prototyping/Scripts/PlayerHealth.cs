@@ -37,9 +37,11 @@ public class PlayerHealth : MonoBehaviour
 
     private float iFrameTimer;
     private CameraLook playerCam;
+    private PlayerWeapons weapons;
     private void Start()
     {
         playerCam = Camera.main.GetComponent<CameraLook>();
+        weapons = GetComponent<PlayerWeapons>();
         SetRespawnPoint(defaultRespawnPoint);
         // Originally spawns at its set transform position in world
         Spawn(transform);
@@ -113,7 +115,10 @@ public class PlayerHealth : MonoBehaviour
 
         while (timer < healDelay)
         {
-            rightHealthBar.value = Mathf.Lerp(startHealth, healTarget, timer / healDelay);
+            float lerpedHealth = Mathf.Lerp(startHealth, healTarget, timer / healDelay);
+            rightHealthBar.value = lerpedHealth;
+            leftHealthBar.value = lerpedHealth;
+
             timer += Time.deltaTime;
             yield return null;
         }
@@ -165,7 +170,7 @@ public class PlayerHealth : MonoBehaviour
         }
         transform.position = spawnpoint.position;
 
-
+        weapons.ClearWeapons();
 
         // Unkills the player
         isDead = false;
