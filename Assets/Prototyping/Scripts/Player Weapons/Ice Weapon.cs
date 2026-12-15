@@ -123,6 +123,7 @@ public class IceWeapon : Weapon
                     MountNewProjectile();
 
                 yield return new WaitForSeconds(shootCD);
+                yield return new WaitForFixedUpdate();
             }
         }
 

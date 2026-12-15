@@ -15,6 +15,7 @@ public class FireBlast : Ability
     [Header("Camera")]
     public float cameraFovValue;
     private float initialCameraValue;
+    private bool usingAbility;
 
     [Header("Settings")]
     public bool resetVelocity;
@@ -45,6 +46,7 @@ public class FireBlast : Ability
             rb.linearVelocity = Vector3.zero;
         }
         playerWeapons.playerCam.fieldOfView = cameraFovValue;
+        usingAbility = true;
 
         rb.AddForce(-delayedForceToApply * blastForce, ForceMode.Impulse);
         rb.AddForce(Vector3.up * blastUpwardForce, ForceMode.Impulse);
@@ -54,9 +56,16 @@ public class FireBlast : Ability
         playerMovement.isBlasting = false;
         playerMovement.maxYSpeed = 0;
         playerWeapons.playerCam.fieldOfView = initialCameraValue;
+        usingAbility = false;
     }
     private void SpawnBlast()
     {
         GameObject boom = Instantiate(blastPrefab, spawnpoint.position, playerCam.rotation);
+    }
+    private void OnDestroy()
+    {
+        CancelInvoke();
+        if (usingAbility) 
+            ResetBlast();
     }
 }
