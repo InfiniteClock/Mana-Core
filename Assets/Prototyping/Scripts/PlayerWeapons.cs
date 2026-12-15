@@ -689,18 +689,18 @@ public class PlayerWeapons : MonoBehaviour
         {
             // Adjust the text prompts based on if able to equip a new weapon, currently consuming a weapon, or able to consume a weapon
             if (rightWeapon.coreType == CoreTypes.Empty)
-                rightPickupPrompt.text = "PRESS 'E' / 'RB' to EQUIP " + nearestCore.element.ToString() + " weapon";
+                rightPickupPrompt.text = "PRESS 'E' / 'North Button' to EQUIP \n" + nearestCore.element.ToString() + " weapon";
             else if (consumeRightTimer > 0)
                 rightPickupPrompt.text = "Consuming " + rightWeapon.coreType.ToString() + " weapon...";
             else
-                rightPickupPrompt.text = "HOLD 'E' / 'RB' to CONSUME your " + rightWeapon.coreType.ToString() + " weapon";
+                rightPickupPrompt.text = "HOLD 'E' / 'North Button' to CONSUME your \n" + rightWeapon.coreType.ToString() + " weapon";
 
             if (leftWeapon.coreType == CoreTypes.Empty)
-                leftPickupPrompt.text = "PRESS 'Q' / 'LB' to EQUIP " + nearestCore.element.ToString() + " weapon";
+                leftPickupPrompt.text = "PRESS 'Q' / 'West Button' to EQUIP \n" + nearestCore.element.ToString() + " weapon";
             else if (consumeLeftTimer > 0)
                 leftPickupPrompt.text = "Consuming " + leftWeapon.coreType.ToString() + " weapon...";
             else
-                leftPickupPrompt.text = "HOLD 'Q' / 'LB' to CONSUME your " + leftWeapon.coreType.ToString() + " weapon";
+                leftPickupPrompt.text = "HOLD 'Q' / 'West Button' to CONSUME your \n" + leftWeapon.coreType.ToString() + " weapon";
         }
     }
     public void ClearWeapons()
