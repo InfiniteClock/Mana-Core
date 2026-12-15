@@ -55,7 +55,7 @@ public class ShadowCloak : Ability
         InitiateAbility();
 
         // Start the smoke bomb
-        SpawnSmoke();
+        //SpawnSmoke();
 
         // Applies visual effects and sets stats of player for being cloaked
         invisibilityVFX.SetActive(true);
@@ -102,5 +102,10 @@ public class ShadowCloak : Ability
     protected void FindMaterials(PlayerMovement pm)
     {
         invisibilityController = pm.transform.parent.GetComponentInChildren<MordredShaderController>();
+    }
+    private void OnDestroy()
+    {
+        CancelInvoke();
+        ResetCloak();
     }
 }
