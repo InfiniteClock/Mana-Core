@@ -42733,41 +42733,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 628791637}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &628791635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 628791634}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &628791636 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 628791634}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &628791637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 628791636}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1 &629696272
 GameObject:
   m_ObjectHideFlags: 0
@@ -56647,41 +56619,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 833607418}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &833607416 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 833607415}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &833607417 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 833607415}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &833607418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 833607417}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &837385340
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59540,41 +59484,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 876646062}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &876646060 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 876646059}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &876646061 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 876646059}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &876646062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 876646061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!4 &877343422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 802852731467527302, guid: c8d1fcc388e112e44949c92d06250f6a, type: 3}
@@ -71138,41 +71054,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1141045824}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &1141045822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1141045821}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1141045823 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 1141045821}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1141045824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1141045823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &1142008869
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76794,10 +76682,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1527570077}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!43 &1272990573
 Mesh:
@@ -82824,41 +82709,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1402943324}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &1402943322 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1402943321}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1402943323 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 1402943321}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1402943324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1402943323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1 &1403411558
 GameObject:
   m_ObjectHideFlags: 0
@@ -88332,36 +88189,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1908378270429488554, guid: 08416d95f4b93d64ebad63008a42e9e9, type: 3}
   m_PrefabInstance: {fileID: 1519352623}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1527570075 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 1270614796}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1527570076 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1270614796}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1527570077
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1527570075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &1529484658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -93737,41 +93569,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1621544856}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &1621544854 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1621544853}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1621544855 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 1621544853}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1621544856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621544855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &1626997888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110979,41 +110783,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1984015192}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
 --- !u!4 &1984015190 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6647134213628214198, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
   m_PrefabInstance: {fileID: 1984015189}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1984015191 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1140573403061681142, guid: b130a1048dad0ee4ebd107324c0474cd, type: 3}
-  m_PrefabInstance: {fileID: 1984015189}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1984015192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984015191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &1986390565
 PrefabInstance:
   m_ObjectHideFlags: 0
