@@ -66,6 +66,8 @@ public class FireWeapon : Weapon
             {
                 while (burst < burstNumber)
                 {
+                    yield return new WaitForFixedUpdate();
+
                     if (burst == 0)
                     {
                         weaponSide.SetTrigger("Shoot");

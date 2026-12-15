@@ -12,6 +12,7 @@ public class WindDash : Ability
     [Header("Camera")]
     public float cameraFovValue;
     private float initialCameraValue;
+    private bool usingAbility;
 
     [Header("Settings")]
     public bool useCameraForward;
@@ -55,6 +56,8 @@ public class WindDash : Ability
             rb.linearVelocity = Vector3.zero;
         }
         playerWeapons.playerCam.fieldOfView = cameraFovValue;
+        usingAbility = true;
+
         rb.AddForce(delayedForceToApply, ForceMode.Impulse);
     }
 
@@ -63,6 +66,7 @@ public class WindDash : Ability
         playerMovement.isDashing = false;
         playerMovement.maxYSpeed = 0;
         playerWeapons.playerCam.fieldOfView = initialCameraValue;
+        usingAbility = false;
     }
     private Vector3 GetDirection(Transform forwardT)
     {
@@ -80,5 +84,11 @@ public class WindDash : Ability
             direction = forwardT.forward;
 
         return direction.normalized;
+    }
+    private void OnDestroy()
+    {
+        CancelInvoke();
+        if (usingAbility) 
+            ResetDash();
     }
 }
