@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -13,8 +12,8 @@ public class CameraLook : MonoBehaviour
 
     private float sensitivityValue;
     private InputAction lookInput;
-    private float xRotation = 0f;
-    private float yRotation = 0f;
+    private float xRotation;
+    private float yRotation;
     
 
     public bool isActive { get; private set; }
@@ -55,6 +54,8 @@ public class CameraLook : MonoBehaviour
         // Camera vertical and horizontal rotation
         transform.localRotation = Quaternion.Euler(rot.x, rot.y, 0f);
 
+        xRotation = rot.x;
+        yRotation = rot.y;
         // Horizontal player rotation
         orientation.rotation = Quaternion.Euler(0f, rot.y, 0f);
     }

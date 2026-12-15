@@ -1,8 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
-using UnityEngine.TextCore.Text;
 
 public class ShadowWeapon : Weapon
 {
@@ -88,11 +85,41 @@ public class ShadowWeapon : Weapon
                 Quaternion rotation = Quaternion.LookRotation(target - projectileSpawnPoint.position, Vector3.up);
                 rotation = GetSpreadRotation(1f) * rotation;
 
+                // Match the slash direction to the swing
+                float animationDelay = 0f;
+                Vector3 rot = rotation.eulerAngles;
+                switch (attackCount)
+                {
+                    case 1:
+                        if (isRightWeapon) rot.z = -45f;
+                        else rot.z = 45f;
+                        rotation = Quaternion.Euler(rot);
+                        animationDelay = 0.25f;
+                        break;
+                    case 2:
+                        rot.z = 0f;
+                        rotation = Quaternion.Euler(rot);
+                        animationDelay = 0.05f;
+                        break;
+                    case 3:
+                        if (isRightWeapon) rot.z = 45f;
+                        else rot.z = -45f;
+                        rotation = Quaternion.Euler(rot);
+                        animationDelay = 0.25f;
+                        break;
+                    default:
+                        break;
+                }
+
+                yield return new WaitForSeconds(animationDelay);
+                yield return new WaitForFixedUpdate();
+
                 // Instantiate projectile and get it moving
                 GameObject cut = Instantiate(projectile, projectileSpawnPoint.position, rotation);
 
                 Projectile cutPro = cut.GetComponent<Projectile>();
                 cutPro.origin = transform.position;
+
 
                 // Run bloom even though it may not have any
                 BloomOnShotFired();
@@ -114,7 +141,7 @@ public class ShadowWeapon : Weapon
                 if (currentAmmo <= 0f)
                     isFiring = false;
 
-                yield return new WaitForSeconds(slashCD);
+                yield return new WaitForSeconds(slashCD - animationDelay);
             }
             else 
                 yield return null;

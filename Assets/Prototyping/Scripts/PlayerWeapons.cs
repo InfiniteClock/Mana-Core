@@ -13,8 +13,6 @@ public class PlayerWeapons : MonoBehaviour
     public Transform leftHand;
     public Weapon rightWeapon;
     public Weapon leftWeapon;
-    public TextMeshProUGUI rightAbilityText;
-    public TextMeshProUGUI leftAbilityText;
     public GameObject emptyHandPrefab;
     public Transform reticleParent;
 
@@ -52,7 +50,8 @@ public class PlayerWeapons : MonoBehaviour
     [Header("Pickup Settings")]
     public float pickupRadius;
     public LayerMask whatIsPickupable;
-    public TextMeshProUGUI pickupText;
+    public TextMeshProUGUI rightPickupPrompt;
+    public TextMeshProUGUI leftPickupPrompt;
 
     private List<ManaCorePickup> nearbyCores;
     private ManaCorePickup nearestCore;
@@ -673,23 +672,50 @@ public class PlayerWeapons : MonoBehaviour
         if (nearbyCores.Count < 1)
         {
             nearestCore = null;
-            pickupText.text = "";
+
+            // Adjust the text prompts to either empty or consuming
+            if (consumeRightTimer > 0)
+                rightPickupPrompt.text = "CONSUMING " + rightWeapon.coreType.ToString() + " weapon...";
+            else
+                rightPickupPrompt.text = "";
+
+            if (consumeLeftTimer > 0)
+                leftPickupPrompt.text = "CONSUMING " + leftWeapon.coreType.ToString() + " weapon...";
+            else
+                leftPickupPrompt.text = "";
         }
         //Otherwise, display a prompt to pickup the item
         else
         {
-            pickupText.text = "Hold 'E' or 'Q' to pickup " + nearestCore.element.ToString() + " weapon.";
+            // Adjust the text prompts based on if able to equip a new weapon, currently consuming a weapon, or able to consume a weapon
+            if (rightWeapon.coreType == CoreTypes.Empty)
+                rightPickupPrompt.text = "PRESS 'E' / 'RB' to EQUIP " + nearestCore.element.ToString() + " weapon";
+            else if (consumeRightTimer > 0)
+                rightPickupPrompt.text = "Consuming " + rightWeapon.coreType.ToString() + " weapon...";
+            else
+                rightPickupPrompt.text = "HOLD 'E' / 'RB' to CONSUME your " + rightWeapon.coreType.ToString() + " weapon";
+
+            if (leftWeapon.coreType == CoreTypes.Empty)
+                leftPickupPrompt.text = "PRESS 'Q' / 'LB' to EQUIP " + nearestCore.element.ToString() + " weapon";
+            else if (consumeLeftTimer > 0)
+                leftPickupPrompt.text = "Consuming " + leftWeapon.coreType.ToString() + " weapon...";
+            else
+                leftPickupPrompt.text = "HOLD 'Q' / 'LB' to CONSUME your " + leftWeapon.coreType.ToString() + " weapon";
         }
     }
     public void ClearWeapons()
     {
-        // Remove the reticles
-        Destroy(leftWeapon.reticle.gameObject);
-        Destroy(rightWeapon.reticle.gameObject);
-
-        // Remove the weapons
-        Destroy(leftWeapon.gameObject);
-        Destroy(rightWeapon.gameObject);
+        // Remove the reticles and weapons
+        if (leftWeapon.coreType != CoreTypes.Empty)
+        {
+            Destroy(leftWeapon.reticle.gameObject);
+            Destroy(leftWeapon.gameObject);
+        }
+        if (rightWeapon.coreType != CoreTypes.Empty)
+        {
+            Destroy(rightWeapon.reticle.gameObject);
+            Destroy(rightWeapon.gameObject);
+        }
 
         // Clear the utility pips
         for (int i = 0; i < leftUtilityPips.Count; i++)

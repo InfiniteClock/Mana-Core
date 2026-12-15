@@ -39,7 +39,7 @@ public class Fountain : MonoBehaviour
         if (other.TryGetComponent(out PlayerHealth pHealth))
         {
             // Set the player's checkpoint
-            pHealth.SetCheckpoint(this);
+            pHealth.SetRespawnPoint(respawnPoint);
         }
     }
 }

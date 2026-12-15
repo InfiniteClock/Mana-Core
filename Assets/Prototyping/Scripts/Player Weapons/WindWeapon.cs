@@ -49,6 +49,7 @@ public class WindWeapon : Weapon
                     isFiring = false;
 
                 yield return new WaitForSeconds(fireCD);
+                yield return new WaitForFixedUpdate();
             }
             else 
                 yield return null;

@@ -307,10 +307,10 @@ MonoBehaviour:
     m_Bits: 65728
   lifeTime: 0.5
   travelSpeed: 30
-  spinSpeed: 2
+  spinSpeed: 0
   spinAxis: {x: 0, y: 0, z: 1}
-  damage: 10
-  randomZRotation: 60
+  damage: 8
+  randomZRotation: 0
   isPiercing: 1
   isSticking: 0
   explosionPrefab: {fileID: 0}
