@@ -221,7 +221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6af026bdd61ff044bcad39ddbbaa3c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IcePlatform
-  abilitySFX: 
+  abilitySFX: IceUtility
   cooldown: 5
   cooldownTimer: 0
   platformPrefab: {fileID: 2832094706627889914, guid: 167acd08458d3f4409e0dc18d580c28e, type: 3}

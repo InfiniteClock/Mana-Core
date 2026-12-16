@@ -167,5 +167,5 @@ MonoBehaviour:
   explosionPrefab: {fileID: 0}
   origin: {x: 0, y: 0, z: 0}
   hasFired: 1
-  launchSFX: 
+  launchSFX: FodderExplode
   hitSFX: 

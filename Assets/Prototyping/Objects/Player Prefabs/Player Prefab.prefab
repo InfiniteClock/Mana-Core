@@ -20329,8 +20329,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f7057d6b0fa6041a14efa85065cd7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
---- !u!4 &8044921724448813356 stripped
-Transform:
+--- !u!224 &8044921724448813356 stripped
+RectTransform:
   m_CorrespondingSourceObject: {fileID: 5731760055412079291, guid: a1e1a4287ac7ed34e8a4788898880eeb, type: 3}
   m_PrefabInstance: {fileID: 2318791724769741719}
   m_PrefabAsset: {fileID: 0}

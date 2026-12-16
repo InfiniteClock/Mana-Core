@@ -167,5 +167,5 @@ MonoBehaviour:
   explosionPrefab: {fileID: 5462679850225452715, guid: 597c76e9c7017c1458f3614617a3059c, type: 3}
   origin: {x: 0, y: 0, z: 0}
   hasFired: 1
-  launchSFX: 
-  hitSFX: 
+  launchSFX: FireAttack
+  hitSFX: FireHitmarker
