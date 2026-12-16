@@ -9548,7 +9548,7 @@ PrefabInstance:
       objectReference: {fileID: 1474273327}
     - target: {fileID: 9082905189334833691, guid: 9454dbae8f0d4f04eaf541d7bf1de9bd, type: 3}
       propertyPath: m_VersionIndex
-      value: 5056
+      value: 5095
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -34081,7 +34081,7 @@ PrefabInstance:
       objectReference: {fileID: 1935450259}
     - target: {fileID: 9082905189334833691, guid: 9454dbae8f0d4f04eaf541d7bf1de9bd, type: 3}
       propertyPath: m_VersionIndex
-      value: 5056
+      value: 5095
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -74629,7 +74629,7 @@ GameObject:
   - component: {fileID: 1210409517}
   - component: {fileID: 1210409516}
   - component: {fileID: 1210409515}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88116,7 +88116,7 @@ PrefabInstance:
       objectReference: {fileID: 661039694}
     - target: {fileID: 9082905189334833691, guid: 9454dbae8f0d4f04eaf541d7bf1de9bd, type: 3}
       propertyPath: m_VersionIndex
-      value: 5056
+      value: 5095
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -89781,6 +89781,10 @@ PrefabInstance:
       propertyPath: manaCorePrefab
       value: 
       objectReference: {fileID: 6195750443292183592, guid: 6d79b329358ff6644bb874dab39d137e, type: 3}
+    - target: {fileID: 3991257905458773326, guid: baee0dbb8e170494e88ba4ce48fc54dc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -100648,7 +100652,7 @@ PrefabInstance:
       objectReference: {fileID: 1763316131}
     - target: {fileID: 9082905189334833691, guid: 9454dbae8f0d4f04eaf541d7bf1de9bd, type: 3}
       propertyPath: m_VersionIndex
-      value: 5056
+      value: 5095
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -121165,7 +121169,7 @@ PrefabInstance:
       objectReference: {fileID: 438787453}
     - target: {fileID: 9082905189334833691, guid: 9454dbae8f0d4f04eaf541d7bf1de9bd, type: 3}
       propertyPath: m_VersionIndex
-      value: 5059
+      value: 5098
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

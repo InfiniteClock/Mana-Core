@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1908378270429488554}
   - component: {fileID: 3443159885865922403}
   - component: {fileID: 2920590612150902398}
-  - component: {fileID: 8666621466490711186}
+  - component: {fileID: 3277655995817434525}
   m_Layer: 0
   m_Name: GreyBox_Tree (1)
   m_TagString: Untagged
@@ -91,8 +91,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8666621466490711186
-MeshCollider:
+--- !u!136 &3277655995817434525
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -109,7 +109,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2562552459155027599, guid: 4bd2290ef50f93642b3885a236132e93, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 4.3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
