@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +19,8 @@ public class Health : MonoBehaviour
     public float flashInterval;
     public float flashDuration;
     public List<Material> hurtMats;
+    public string hurtSFX;
+    public string deathSFX;
 
     public List<Renderer> renderers { get; private set; }
     public List<Material> baseMats { get; private set; }
@@ -91,6 +92,8 @@ public class Health : MonoBehaviour
             hurtDirection = origin;
             //Debug.Log("Hurt from: " + hurtDirection.ToString());
             flashRoutine ??= StartCoroutine(DamageFeedback(flashDuration));
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(hurtSFX);
         }
         // Triggers death 
         else
@@ -132,6 +135,8 @@ public class Health : MonoBehaviour
             r.material = hurtMats[0];
         }
         deathRoutine ??= StartCoroutine(WhileDead());
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(deathSFX);
     }
     protected void DeathThroes() { }
     private IEnumerator WhileDead()

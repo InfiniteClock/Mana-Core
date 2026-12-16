@@ -51834,6 +51834,14 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0.25
       objectReference: {fileID: 0}
+    - target: {fileID: 3456187623349715137, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
+      propertyPath: <soundEffects>k__BackingField.Array.data[33].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3456187623349715137, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
+      propertyPath: <soundEffects>k__BackingField.Array.data[33].volume
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3650167537604624514, guid: 0b21c3d6e65bfe9448f574f9bbded598, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
