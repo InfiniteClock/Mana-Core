@@ -212,7 +212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8319543946daa9a44ad42538e778579b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireBlast
-  abilitySFX: 
+  abilitySFX: FireUtility
   cooldown: 5
   cooldownTimer: 0
   blastForce: 40

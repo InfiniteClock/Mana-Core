@@ -202,8 +202,8 @@ MonoBehaviour:
   explosionPrefab: {fileID: 0}
   origin: {x: 0, y: 0, z: 0}
   hasFired: 1
-  launchSFX: WeaponShadowAttack
-  hitSFX: WeaponHitmarker
+  launchSFX: FodderPickaxeSwing
+  hitSFX: FodderPickaxeHit
 --- !u!1 &5313936948345899245
 GameObject:
   m_ObjectHideFlags: 0
