@@ -1015,7 +1015,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 15
-  corpseDuration: 3
+  corpseDuration: 1
   flashInterval: 0.05
   flashDuration: 0.2
   hurtMats:

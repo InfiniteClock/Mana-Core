@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,7 +21,7 @@ public class Health : MonoBehaviour
     public float flashDuration;
     public List<Material> hurtMats;
 
-    public List<MeshRenderer> meshRenderers { get; private set; }
+    public List<Renderer> renderers { get; private set; }
     public List<Material> baseMats { get; private set; }
 
     private bool canTakeDamage = true;
@@ -29,14 +30,14 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         // Collects EVERY MeshRenderer and associated starting Material and stores for later
-        MeshRenderer[] tempMR = GetComponentsInChildren<MeshRenderer>();
-        meshRenderers = new List<MeshRenderer>();
+        Renderer[] tempMR = GetComponentsInChildren<Renderer>();
+        renderers = new List<Renderer>();
         baseMats = new List<Material>();
 
-        foreach(MeshRenderer mr in tempMR)
+        foreach(Renderer r in tempMR)
         {
-            meshRenderers.Add(mr);
-            baseMats.Add(mr.material);
+            renderers.Add(r);
+            baseMats.Add(r.material);
         }
 
         // Sets health to max by default
@@ -52,25 +53,25 @@ public class Health : MonoBehaviour
         if (flashRoutine == null)
         {
             // Resets the base materials of each MeshRenderer 
-            for (int i = 0; i < meshRenderers.Count; i++)
+            for (int i = 0; i < renderers.Count; i++)
             {
-                meshRenderers[i].material = baseMats[i];
+                renderers[i].material = baseMats[i];
             }
         }
     }
     /// <summary>
     /// Returns the index of a meshrenderer stored in MeshRenderers list, or -1 if target cannot be found
     /// </summary>
-    /// <param name="targetMR">The meshrenderer you want the index of from the list</param>
+    /// <param name="targetRender">The meshrenderer you want the index of from the list</param>
     /// <returns>The index of targetMR, or -1 if not found</returns>
-    public int GetMeshRendererIndex(MeshRenderer targetMR)
+    public int GetMeshRendererIndex(Renderer targetRender)
     {
         int targetIndex = -1;
-        if (meshRenderers.Count < 1) return -1;
-        foreach(MeshRenderer mr in meshRenderers)
+        if (renderers.Count < 1) return -1;
+        foreach(Renderer r in renderers)
         {
-            if (targetMR == mr) {
-                targetIndex = meshRenderers.IndexOf(mr);
+            if (targetRender == r) {
+                targetIndex = renderers.IndexOf(r);
                 break;
             }
         }
@@ -102,9 +103,9 @@ public class Health : MonoBehaviour
         while (timer < duration)
         {
             // Sets each MeshRenderer's materials to the current index's hurt material
-            foreach(MeshRenderer mr in meshRenderers)
+            foreach(Renderer r in renderers)
             {
-                mr.material = hurtMats[index];
+                r.material = hurtMats[index];
             }
             // Increases the index by 1, or resets to beginning if at the end
             index++;
@@ -116,9 +117,9 @@ public class Health : MonoBehaviour
         }
 
         // Resets the base materials of each MeshRenderer 
-        for (int i = 0; i < meshRenderers.Count; i++)
+        for (int i = 0; i < renderers.Count; i++)
         {
-            meshRenderers[i].material = baseMats[i];
+            renderers[i].material = baseMats[i];
         }
 
         // Ends the routine by making it null, allowing it to be activated again
@@ -126,6 +127,10 @@ public class Health : MonoBehaviour
     }
     protected void TriggerDeath()
     {
+        foreach (Renderer r in renderers)
+        {
+            r.material = hurtMats[0];
+        }
         deathRoutine ??= StartCoroutine(WhileDead());
     }
     protected void DeathThroes() { }
