@@ -17,12 +17,18 @@ public class CameraLook : MonoBehaviour
     
 
     public bool isActive { get; private set; }
-    
+
     private void Start()
     {
         if (sensitivitySlider != null)
-            sensitivityValue = sensitivitySlider.value;
+        {
+            // If there is a setting value for sensitivity already, use it. Otherwise, set it to this slider's value
+            if (PlayerSettings.CameraSensitivity > 0f) sensitivitySlider.value = PlayerSettings.CameraSensitivity;
+            else PlayerSettings.SetCameraSensitivitySetting(sensitivitySlider.value);
 
+            // Save the slider value
+            sensitivityValue = sensitivitySlider.value;
+        }
         SetActiveCam(true);
 
         lookInput = InputSystem.actions.FindAction("Look");
@@ -62,7 +68,10 @@ public class CameraLook : MonoBehaviour
     public void SetSentitivityValue()
     {
         if (sensitivitySlider != null)
+        {
+            PlayerSettings.SetCameraSensitivitySetting(sensitivitySlider.value);
             sensitivityValue = sensitivitySlider.value;
+        }
     }
     public void PauseGame(bool isPaused)
     {
