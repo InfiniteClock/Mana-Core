@@ -9,6 +9,10 @@ public class EndScreenTrigger : MonoBehaviour
     //detects when another object collides and turns on the end screen. 
     private void OnTriggerEnter(Collider other)
     {
-        endScreen.SetActive(true);
+        if (other.gameObject.TryGetComponent(out PlayerHealth playerHealth))
+        {
+            PauseManager.Instance.OnEnd();
+            playerHealth.playerCam.SetActiveCam(false);
+        }
     }
 }

@@ -7,6 +7,8 @@ public class Enemy : MonoBehaviour
 {
     public Health health { get; protected set; }
     protected TargetDetector targetDetector;
+
+    [Header("References")]
     public Transform modelParts;
     protected Rigidbody rb;
 
