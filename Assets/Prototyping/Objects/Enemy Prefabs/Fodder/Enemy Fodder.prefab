@@ -1002,6 +1002,11 @@ MonoBehaviour:
   manaCorePrefab: {fileID: 6195750443292183592, guid: ab2aecdab977b9746b2715d8ad0f0cbf, type: 3}
   willDropCore: 1
   deathDelay: 1
+  maxWalkSpeed: 15
+  walkSFX: FodderWalk
+  crankSFX: FodderCrank
+  burnSFX: FodderBurn
+  hissSFX: FodderHiss
 --- !u!114 &6035176459949370656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1023,6 +1028,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: d25bac2b41e6371459824e6d7a4fa960, type: 2}
   - {fileID: 2100000, guid: 5f187e405ef771b45a9e6365f8a5b953, type: 2}
   - {fileID: 2100000, guid: efc87fdb430ece240a0f70fa557d62d0, type: 2}
+  hurtSFX: FodderHitmarker
+  deathSFX: FodderShatter
 --- !u!114 &3579573027307403831
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -58,43 +58,43 @@ MonoBehaviour:
   <soundEffects>k__BackingField:
   - clip: {fileID: 8300000, guid: 621c4bf0dd18c9f428899abdca02a451, type: 3}
     name: PlayerSprint
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 1a434c8ff2896104d9f9c740dd8b5142, type: 3}
     name: PlayerCrouchWalk
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 2b1baf7e0c6484447b8b849fe1ad7423, type: 3}
     name: PlayerSlide
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: c8ef3085d9d647b49afd4edbaecafd89, type: 3}
     name: PlayerJump
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 436c9644530c64541b8e7f59627cd717, type: 3}
     name: PlayerDeath
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 3d5582a69c96d1740b2a4f98bc19ab7f, type: 3}
     name: PlayerRespawn
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 8903adae433a0e146b6be48ec5773a42, type: 3}
     name: ManaCoreCrush
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 9605232bacdf30248a857e1ee9c6b3af, type: 3}
     name: ManaCoreGrab
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: f2698698347877a4eb65ab67cc56b390, type: 3}
     name: ManaCoreSpawn
@@ -133,53 +133,53 @@ MonoBehaviour:
     loop: 0
   - clip: {fileID: 8300000, guid: d0a30a9d717cab348853872a62f7f4c6, type: 3}
     name: HitMarker
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 8cabb7530d87f3f409ddfc389a5d1423, type: 3}
     name: ShadowAttack
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 37e4bbdcfc998424ebeb46d0efc7fab5, type: 3}
     name: ShadowUtility
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 88569afb11c4183449e285026588f63c, type: 3}
     name: WindAttack
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 61e4c0296850c0f4fb508e502e5ff921, type: 3}
     name: WindUtility
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: a5408bad820ccd349af680e4af5743aa, type: 3}
     name: FireAttack
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 17d4f2500f5f5b342a1e6c5aabe7638c, type: 3}
     name: FireUtility
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 10f4c25fbd082e34f9d6eb3adaa01035, type: 3}
     name: FireMaterialize
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: e81b5be7c94a19f4685eaba65d681fa5, type: 3}
     name: FireGasHiss
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 5b769bf70452b6547bc37983d4695541, type: 3}
     name: FireHitmarker
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 0}
     name: EarthAttack
@@ -193,68 +193,68 @@ MonoBehaviour:
     loop: 0
   - clip: {fileID: 8300000, guid: 122920749f9e71b43aa75beae167e59b, type: 3}
     name: IceAttack
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 8fbc6e1742ea9a94eb88217bae944ef8, type: 3}
     name: IceUtility
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 56da643568dbe0547b52542e506ac555, type: 3}
     name: IceCharge
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 8ee10b44de55d8c408494cb0f275b721, type: 3}
     name: IceHitmarker
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 269104e0bbb3933419d3b89bb339718e, type: 3}
     name: FodderHitmarker
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 631774e7ce6b0654f90696ebdcdfc45f, type: 3}
     name: FodderShatter
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
-  - clip: {fileID: 8300000, guid: 1148e52ff819f164c876cc478513c627, type: 3}
+  - clip: {fileID: 8300000, guid: eca8e0cd66da11e4f9d0c6f2cd4af02b, type: 3}
     name: FodderWalk
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: f563b4669229d804ba6acc6dcc916256, type: 3}
     name: FodderCrank
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: bfb3ce735d35beb4cbc9c24d3c5e57a3, type: 3}
     name: FodderHiss
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 99d5c2840a109074eb9582217b0b0cad, type: 3}
     name: FodderBurn
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 1
   - clip: {fileID: 8300000, guid: 510f9dbfcc394a043933a88cf17b9b47, type: 3}
     name: FodderExplode
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: 56626e27bddd0fd449bff92bdce827b4, type: 3}
     name: FodderPickaxeSwing
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   - clip: {fileID: 8300000, guid: fd37fa20323726c42863fc3d25feb6b4, type: 3}
     name: FodderPickaxeHit
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     loop: 0
   <musicTracks>k__BackingField:
   - clip: {fileID: 8300000, guid: bccf99e4eb635dd44a9d1d2f9b54e486, type: 3}

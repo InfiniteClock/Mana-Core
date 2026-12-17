@@ -210,7 +210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddb2dfc0d0a38f8499116d5aa92e1293, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindDash
-  abilitySFX: WeaponWindUtility
+  abilitySFX: WindUtility
   cooldown: 3
   cooldownTimer: 0
   dashForce: 30
