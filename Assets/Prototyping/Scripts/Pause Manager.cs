@@ -12,6 +12,7 @@ public class PauseManager : MonoBehaviour
     public CameraLook cameraLook;
     public MenuControl pauseMenu;
     public MenuControl continueMenu;
+    public MenuControl levelEnd;
     
 
     [field: SerializeField]
@@ -85,6 +86,12 @@ public class PauseManager : MonoBehaviour
         continueMenu.OpenCloseMenu(isDead);
         Time.timeScale = isDead ? 0f : 1f;
     }
+    private void EndPause()
+    {
+        
+        levelEnd.OpenCloseMenu(true);
+        Time.timeScale = 0f;
+    }
     public void OnPause(InputAction.CallbackContext context)
     {
         // If not paused, pause the game
@@ -117,5 +124,6 @@ public class PauseManager : MonoBehaviour
                 SelectObject(CurrentMenu.firstSelectedOnOpen);
     }
     public void OnDie(bool isDead) => DeathPause(isDead);
+    public void OnEnd() => EndPause();
     public static void OnResume() => Instance.PauseGame(false);
 }

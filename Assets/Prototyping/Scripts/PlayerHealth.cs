@@ -32,7 +32,7 @@ public class PlayerHealth : MonoBehaviour
     public AnimationCurve fadeAwayCurve;
 
     private float iFrameTimer;
-    private CameraLook playerCam;
+    public CameraLook playerCam {  get; private set; }
     private PlayerWeapons weapons;
     private void Start()
     {
