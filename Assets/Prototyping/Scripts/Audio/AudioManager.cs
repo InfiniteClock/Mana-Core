@@ -8,13 +8,13 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     public GameObject sfxPrefab;
-    [Range(0.01f, 1f)]
+    [Range(0.001f, 1f)]
     public float masterVolCtrl = 1f;
     public Slider masterVolume;
-    [Range(0.01f, 1f)]
+    [Range(0.001f, 1f)]
     public float sfxVolCtrl = 1f;
     public Slider sfxVolume;
-    [Range(0.01f, 1f)]
+    [Range(0.001f, 1f)]
     public float musicVolCtrl = 1f;
     public Slider musicVolume;
     [field:SerializeField]
@@ -42,6 +42,14 @@ public class AudioManager : MonoBehaviour
         savedSources = new List<AudioSource>();
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSourceFadeOut = gameObject.AddComponent<AudioSource>();
+
+        // If the Player Settings already have a value, use it. Otherwise, set it to this object's values
+        if (PlayerSettings.MasterVolume > 0f) masterVolCtrl = PlayerSettings.MasterVolume;
+        else PlayerSettings.SetMasterVolumeSetting(masterVolCtrl);
+        if (PlayerSettings.SFXVolume > 0f) sfxVolCtrl = PlayerSettings.SFXVolume;
+        else PlayerSettings.SetSFXVolumeSetting(sfxVolCtrl);
+        if (PlayerSettings.MusicVolume > 0f) musicVolCtrl = PlayerSettings.MusicVolume;
+        else PlayerSettings.SetMusicVolumeSetting(musicVolCtrl);
 
         masterVolume.value = masterVolCtrl;
         sfxVolume.value = sfxVolCtrl;
@@ -227,6 +235,7 @@ public class AudioManager : MonoBehaviour
     public void UpdateMasterVolume()
     {
         masterVolCtrl = masterVolume.value;
+        PlayerSettings.SetMasterVolumeSetting(masterVolCtrl);
 
         // Adjusts both music and sfx audio sources by the master system
         for (int i = 0; i < savedSources.Count; i++)
@@ -242,6 +251,7 @@ public class AudioManager : MonoBehaviour
     public void UpdateSFXVolume()
     {
         sfxVolCtrl = sfxVolume.value;
+        PlayerSettings.SetSFXVolumeSetting(sfxVolCtrl);
 
         // Adjusts every existing saved audio source to change volume when the master sliders are adjusted
         for (int i = 0; i < savedSources.Count; i++)
@@ -255,6 +265,7 @@ public class AudioManager : MonoBehaviour
     public void UpdateMusicVolume()
     {
         musicVolCtrl = musicVolume.value;
+        PlayerSettings.SetMusicVolumeSetting(musicVolCtrl);
 
         // Don't need to adjust the fade out music source because it is only ever active while under frame-by-frame updates anyway
         musicSource.volume /= lastMusicVol;

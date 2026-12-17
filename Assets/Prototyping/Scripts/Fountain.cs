@@ -28,11 +28,14 @@ public class Fountain : MonoBehaviour
     }
     private void SpawnCore()
     {
-        // Remove an existing core if the respawn is triggered again
-        if (spawnedManaCore != null) Destroy(spawnedManaCore);
-
+        // Don't create a core if there is already one
+        if (spawnedManaCore != null) return;
+        
+        // Cancel all existing invokes of this method and spawn the core
+        CancelInvoke(nameof(SpawnCore));
         GameObject core = Instantiate(manaCorePrefab, manaCoreSpawnPoint);
         spawnedManaCore = core;
+        
     }
     private void OnTriggerEnter(Collider other)
     {

@@ -15,8 +15,11 @@ public class MenuControl : MonoBehaviour
         // When opening this menu, set the selected object and update this to be the current menu
         if (active)
         {
-            PauseManager.SelectObject(firstSelectedOnOpen);
-            PauseManager.SetCurrentMenu(this);
+            if (PauseManager.Instance != null)
+            {
+                PauseManager.SelectObject(firstSelectedOnOpen);
+                PauseManager.SetCurrentMenu(this);
+            }
         }
         // When closing this menu, if there is a parent menu, open that up 
         else if (parentMenu != null)
