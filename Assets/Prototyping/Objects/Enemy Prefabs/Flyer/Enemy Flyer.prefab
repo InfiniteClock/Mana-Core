@@ -630,6 +630,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: d25bac2b41e6371459824e6d7a4fa960, type: 2}
   - {fileID: 2100000, guid: 5f187e405ef771b45a9e6365f8a5b953, type: 2}
   - {fileID: 2100000, guid: efc87fdb430ece240a0f70fa557d62d0, type: 2}
+  hurtSFX: FodderHitmarker
+  deathSFX: FodderShatter
 --- !u!114 &2669344350557010134
 MonoBehaviour:
   m_ObjectHideFlags: 0
